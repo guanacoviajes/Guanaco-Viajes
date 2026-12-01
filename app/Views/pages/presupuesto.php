@@ -1,6 +1,6 @@
 <?php
 /**
- * @var array{sudamerica: list<array>, europa: list<array>} $paises
+ * @var array<string, list<array>> $paises
  * @var list<array> $intereses
  * @var array<string,string> $meses
  * @var array<string,mixed> $old
@@ -13,7 +13,10 @@
  */
 use App\Services\FormOptions;
 
-$cont = ['sudamerica' => 'Sudamérica', 'europa' => 'Europa'];
+$cont = [];
+foreach (array_keys($paises) as $k) {
+    $cont[$k] = \App\Repositories\Continents::label($k);
+}
 $o    = $old;
 $list = static fn(string $k): array => is_array($o[$k] ?? null) ? $o[$k] : [];
 $val  = static fn(string $k, string $d = ''): string => is_string($o[$k] ?? null) ? $o[$k] : $d;
@@ -66,7 +69,7 @@ $steps = [1 => 'Destino', 2 => 'Fechas', 3 => 'Viajeros', 4 => 'Tu idea', 5 => '
         <div class="grp"><?= e($label) ?></div>
         <div class="chips">
           <?php foreach ($paises[$key] as $p): ?>
-          <label class="chip<?= in_array($p['slug'], $destSel, true) ? ' on' : '' ?>"><input type="checkbox" name="destinos[]" value="<?= e($p['slug']) ?>" data-cont="<?= e($key) ?>"<?= in_array($p['slug'], $destSel, true) ? ' checked' : '' ?>><span><?= e($p['nombre']) ?></span></label>
+          <label class="chip<?= in_array($p['slug'], $destSel, true) ? ' on' : '' ?>"><input type="checkbox" name="destinos[]" value="<?= e($p['slug']) ?>" data-cont="<?= e($key) ?>" data-largo="<?= (int) ($p['viaje_largo'] ?? 0) === 1 ? '1' : '0' ?>"<?= in_array($p['slug'], $destSel, true) ? ' checked' : '' ?>><span><?= e($p['nombre']) ?></span></label>
           <?php endforeach; ?>
         </div>
         <?php endforeach; ?>

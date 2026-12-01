@@ -1,8 +1,11 @@
 <?php
-/** @var array{sudamerica: list<array>, europa: list<array>} $paises  @var string $activo */
-$activo = $activo ?? 'sudamerica';
+/** @var array<string, list<array>> $paises (continente => destinos)  @var string $activo */
 $resumen = $resumen ?? true; // false: sin el texto bajo el nombre del país (se cortaba) y sin tarjeta que se ensancha
-$cont = ['sudamerica' => 'Sudamérica', 'europa' => 'Europa'];
+$cont = [];
+foreach (array_keys($paises) as $k) {
+    $cont[$k] = \App\Repositories\Continents::label($k);
+}
+$activo = isset($activo, $cont[$activo]) ? $activo : (string) array_key_first($cont);
 ?>
 <div class="tabs" role="tablist" aria-label="Continentes" data-tabs="destinos">
   <?php foreach ($cont as $key => $label): $on = $key === $activo; ?>

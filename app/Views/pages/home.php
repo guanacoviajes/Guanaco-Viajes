@@ -2,13 +2,12 @@
 /**
  * @var list<array> $slides
  * @var list<array> $tipos
- * @var array{sudamerica: list<array>, europa: list<array>} $paises
+ * @var array<string, list<array>> $paises
  * @var list<array> $posts
  */
 use App\Repositories\Settings;
 
 $S = static fn(string $k, string $d = ''): string => Settings::get($k, $d);
-$continentes = ['sudamerica' => 'Sudamérica', 'europa' => 'Europa'];
 $quienFoto = $S('home.quien.foto');
 ?>
 

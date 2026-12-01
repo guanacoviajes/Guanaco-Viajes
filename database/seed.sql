@@ -43,6 +43,12 @@ INSERT INTO settings (clave, valor) VALUES
 ('form.paso1.pregunta',    '¿A dónde te gustaría ir?'),
 ('form.paso1.ayuda',       'Puedes elegir más de uno.');
 
+INSERT INTO continents (slug, nombre, orden) VALUES
+('sudamerica', 'Sudamérica', 1),
+('europa',     'Europa',     2),
+('asia',       'Asia',       3),
+('africa',     'África',     4);
+
 INSERT INTO countries (slug, nombre, continente, orden, resumen, foto, foto_pos, foto_alt) VALUES
 ('chile',     'Chile',     'sudamerica', 1, 'Desiertos de sal y roca roja en el norte, volcanes, lagos y bosques hacia el sur, y una costa interminable frente al Pacífico.', 'assets/img/seed/foto-10.jpg', '50% 60%', 'Persona caminando junto a una laguna rodeada de roca rojiza y volcanes'),
 ('peru',      'Perú',      'sudamerica', 2, 'Montañas andinas, valles, selva amazónica y una costa desértica. Un país donde conviven ruinas milenarias y una gastronomía que se cuenta aparte.', 'assets/img/seed/foto-14.jpg', '50% 50%', 'Ruinas de Machu Picchu entre montañas con nubes'),
@@ -933,3 +939,5 @@ Si en el futuro incorporamos herramientas de medición u otras cookies, actualiz
 ## Responsable
 
 El responsable del sitio y del tratamiento de datos es NADIDU SL (CIF B22644447, registro de agencia de viajes C.IAN-118115-2), con domicilio en Calle Sierra de Luna, 11202 Algeciras, Cádiz. Puedes escribir a info@nadidu.es.');
+
+UPDATE countries SET viaje_largo = 1 WHERE continente = 'sudamerica';

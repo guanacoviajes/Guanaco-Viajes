@@ -30,11 +30,11 @@ $cls = 'site-header ' . ($overlay ? 'is-overlay at-top' : 'is-solid');
         <li class="has-sub">
           <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-destinos">Destinos</button>
           <div class="sub sub-wide" id="sub-destinos">
-            <?php foreach (['sudamerica' => 'Sudamérica', 'europa' => 'Europa'] as $key => $label): ?>
+            <?php foreach ($paises as $key => $lista): $label = \App\Repositories\Continents::label($key); ?>
             <div class="sub-col">
               <a class="sub-head" href="/destinos/<?= e($key) ?>"><?= e($label) ?></a>
               <ul>
-                <?php foreach ($paises[$key] as $p): ?>
+                <?php foreach ($lista as $p): ?>
                 <li><a href="/destinos/<?= e($key) ?>/<?= e($p['slug']) ?>"><?= e($p['nombre']) ?></a></li>
                 <?php endforeach; ?>
               </ul>
@@ -64,10 +64,10 @@ $cls = 'site-header ' . ($overlay ? 'is-overlay at-top' : 'is-solid');
     </details>
     <details>
       <summary>Destinos</summary>
-      <?php foreach (['sudamerica' => 'Sudamérica', 'europa' => 'Europa'] as $key => $label): ?>
+      <?php foreach ($paises as $key => $lista): $label = \App\Repositories\Continents::label($key); ?>
       <p class="m-head"><a href="/destinos/<?= e($key) ?>"><?= e($label) ?></a></p>
       <ul>
-        <?php foreach ($paises[$key] as $p): ?>
+        <?php foreach ($lista as $p): ?>
         <li><a href="/destinos/<?= e($key) ?>/<?= e($p['slug']) ?>"><?= e($p['nombre']) ?></a></li>
         <?php endforeach; ?>
       </ul>

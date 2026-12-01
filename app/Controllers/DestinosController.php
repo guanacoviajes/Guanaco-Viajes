@@ -8,28 +8,29 @@ use App\Core\Request;
 use App\Core\Seo;
 use App\Core\View;
 use App\Repositories\Content;
+use App\Repositories\Continents;
 use App\Repositories\Countries;
 use App\Repositories\Departures;
 use App\Repositories\Posts;
 
 final class DestinosController
 {
-    private const CONT = ['sudamerica', 'europa'];
-
     public function index(Request $request, ?string $continente = null): void
     {
-        if ($continente !== null && !in_array($continente, self::CONT, true)) {
-            Http::notFound();
+        $paises = Countries::byContinent();
+        if ($continente !== null && !isset($paises[$continente])) {
+            Http::notFound(); // desconocido, oculto o sin destinos publicados
         }
         $label = $continente ? Countries::continentLabel($continente) : null;
+        $info = $continente ? Continents::find($continente) : null;
         echo View::render('pages/destinos', [
-            'paises' => Countries::byContinent(),
-            'activo' => $continente ?? 'sudamerica',
+            'paises' => $paises,
+            'activo' => $continente ?? (string) array_key_first($paises),
         ], [
             ...($label
                 ? [
-                    'title'       => "Viajes a medida a $label · Guanaco Viajes",
-                    'description' => "Viajes a medida por $label: eliges el país y diseñamos el viaje contigo, sin rutas cerradas. Descubre los destinos de $label con Guanaco Viajes.",
+                    'title'       => trim((string) ($info['seo_title'] ?? '')) !== '' ? (string) $info['seo_title'] : "Viajes a medida a $label · Guanaco Viajes",
+                    'description' => trim((string) ($info['seo_desc'] ?? '')) !== '' ? (string) $info['seo_desc'] : "Viajes a medida por $label: eliges el país y diseñamos el viaje contigo, sin rutas cerradas. Descubre los destinos de $label con Guanaco Viajes.",
                 ]
                 : Seo::page('destinos', 'Destinos: Sudamérica y Europa a medida · Guanaco Viajes', 'Destinos de Sudamérica y Europa para viajar a medida. Elige un país y diseñamos el viaje contigo.')),
         ]);
@@ -38,7 +39,7 @@ final class DestinosController
     public function pais(Request $request, string $continente, string $slug): void
     {
         $pais = Countries::find($slug);
-        if ($pais === null || !in_array($continente, self::CONT, true)) {
+        if ($pais === null || !Continents::isPublished((string) $pais['continente'])) {
             Http::notFound();
         }
         if ($pais['continente'] !== $continente) {

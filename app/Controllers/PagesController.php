@@ -41,7 +41,7 @@ final class PagesController
                 'serviceType' => 'Diseño y organización de viajes a medida',
                 'description' => Seo::clip((string) $tipo['descripcion'], 300),
                 'provider'    => ['@id' => Seo::base() . '/#organizacion'],
-                'areaServed'  => [['@type' => 'Place', 'name' => 'Sudamérica'], ['@type' => 'Place', 'name' => 'Europa']],
+                'areaServed'  => array_map(static fn(string $k): array => ['@type' => 'Place', 'name' => \App\Repositories\Continents::label($k)], array_keys(Countries::byContinent())),
                 'url'         => Seo::base() . '/viajes-a-medida',
             ]],
         ]);

@@ -26,13 +26,13 @@ final class PresupuestoController
         'mensaje' => 4, 'nombre' => 5, 'email' => 5, 'telefono' => 5, 'consentimiento' => 5,
     ];
 
-    /** @return array{slug: array<string,string>, names: array<string,string>} */
+    /** @return array{slug: array<string,bool>, names: array<string,string>} */
     private function countries(): array
     {
         $cont = [];
         $names = [];
         foreach (Countries::all() as $c) {
-            $cont[$c['slug']] = $c['continente'];
+            $cont[$c['slug']] = (int) ($c['viaje_largo'] ?? 0) === 1; // viaje largo: sin «fin de semana largo»
             $names[$c['slug']] = $c['nombre'];
         }
         return ['slug' => $cont, 'names' => $names];

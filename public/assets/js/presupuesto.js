@@ -45,7 +45,7 @@
 
   /* Con algún destino de Sudamérica no se ofrece «Un fin de semana largo» */
   function sudamerica() {
-    return $$('input[name="destinos[]"]:checked', form).some(function (i) { return i.getAttribute('data-cont') === 'sudamerica'; });
+    return $$('input[name="destinos[]"]:checked', form).some(function (i) { return i.getAttribute('data-largo') === '1'; });
   }
   function ajustaDuracion() {
     var chip = document.getElementById('chipFinde');

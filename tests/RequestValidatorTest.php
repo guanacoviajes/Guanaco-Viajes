@@ -7,7 +7,7 @@ use PHPUnit\Framework\TestCase;
 
 final class RequestValidatorTest extends TestCase
 {
-    private array $countries = ['chile' => 'sudamerica', 'peru' => 'sudamerica', 'italia' => 'europa', 'croacia' => 'europa'];
+    private array $countries = ['chile' => true, 'peru' => true, 'italia' => false, 'croacia' => false] /* true = viaje largo */;
     private array $interests = [1 => 'Naturaleza', 2 => 'Cultura'];
     private array $months = ['2027-03' => 'Mar 2027', '2027-04' => 'Abr 2027'];
 

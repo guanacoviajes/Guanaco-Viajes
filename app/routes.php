@@ -79,6 +79,7 @@ $A = 'App\\Admin\\';
 
 $router->post('/admin/destinos/{id}/fotos', [$A . 'CountriesController', 'addPhoto']);
 $router->post('/admin/destinos/{id}/fotos/{fid}/eliminar', [$A . 'CountriesController', 'removePhoto']);
+$crud('/admin/continentes', $A . 'ContinentsController');
 $crud('/admin/destinos', $A . 'CountriesController');
 $crud('/admin/salidas', $A . 'DeparturesController');
 $crud('/admin/blog', $A . 'PostsController');

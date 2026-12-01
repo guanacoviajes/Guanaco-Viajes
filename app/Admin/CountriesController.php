@@ -16,7 +16,7 @@ final class CountriesController extends CrudController
     {
         return [
             'table' => 'countries', 'section' => 'destinos', 'path' => '/admin/destinos', 'singular' => 'destino', 'plural' => 'Destinos',
-            'create' => 'Añadir un destino', 'delete' => true, 'order' => "FIELD(continente,'sudamerica','europa'), orden, nombre", 'unique' => ['slug'],
+            'create' => 'Añadir un destino', 'links' => \App\Repositories\Continents::hasTable() ? [['/admin/continentes', 'Gestionar continentes']] : [], 'delete' => true, 'order' => \App\Repositories\Continents::orderSql() . ', orden, nombre', 'unique' => ['slug'],
             'intro' => 'Los países que aparecen en el menú, en la página de destinos, en las tarjetas y en el formulario de presupuesto.',
             'help' => 'Al guardar, el país aparece solo en el menú, en las tarjetas y en el formulario. <b>Para crear un destino nuevo solo necesitas</b> nombre, continente, resumen y una foto.'
                 . (Schema::hasColumn('countries', 'zonas') ? '' : '<br><b>Aviso:</b> faltan los campos de la plantilla ampliada (zonas y preguntas frecuentes). Importa la actualización de la base de datos <code>2026-11-17-paises-plantilla.sql</code> para activarlos. Mientras tanto, la web funciona con normalidad.'),
@@ -25,7 +25,7 @@ final class CountriesController extends CrudController
             'viewUrl' => static fn(array $r): string => '/destinos/' . $r['continente'] . '/' . $r['slug'],
             'columns' => [
                 ['Destino', static fn($r) => e($r['nombre'])],
-                ['Continente', static fn($r) => $r['continente'] === 'sudamerica' ? 'Sudamérica' : 'Europa'],
+                ['Continente', static fn($r) => e(\App\Repositories\Continents::label((string) $r['continente']))],
                 ['Orden', static fn($r) => (int) $r['orden']],
                 ['Estado', static fn($r) => $r['publicado'] ? '<span class="tag pub">Publicado</span>' : '<span class="tag draft">Oculto</span>'],
             ],
@@ -34,7 +34,7 @@ final class CountriesController extends CrudController
 
     protected function defaults(): array
     {
-        return ['publicado' => '1', 'foto_pos' => '50% 50%', 'orden' => '10', 'continente' => 'sudamerica'];
+        return ['publicado' => '1', 'foto_pos' => '50% 50%', 'orden' => '10', 'continente' => (string) (\App\Repositories\Continents::all()[0]['slug'] ?? 'sudamerica'), 'viaje_largo' => '0'];
     }
 
     protected function fields(?array $row): array
@@ -42,8 +42,9 @@ final class CountriesController extends CrudController
         return [
             ['name' => 'nombre', 'label' => 'Nombre', 'required' => true, 'max' => 80, 'slugFrom' => true],
             ['name' => 'slug', 'label' => 'Dirección web (slug)', 'type' => 'slug', 'required' => true, 'max' => 60, 'help' => 'Aparece en la URL: /destinos/…/costa-rica. Cambiarla rompe los enlaces antiguos.'],
-            ['name' => 'continente', 'label' => 'Continente', 'type' => 'select', 'required' => true, 'options' => ['sudamerica' => 'Sudamérica', 'europa' => 'Europa'],
-                'help' => 'Con un destino de Sudamérica, el formulario no ofrece «fin de semana largo».'],
+            ['name' => 'continente', 'label' => 'Continente', 'type' => 'select', 'required' => true, 'options' => self::continentOptions($row),
+                'help' => 'Los continentes se gestionan con el botón «Gestionar continentes» de la lista de destinos (puedes añadir los que quieras).'],
+            ...(Schema::hasColumn('countries', 'viaje_largo') ? [['name' => 'viaje_largo', 'label' => 'Viaje largo (el formulario no ofrece «fin de semana largo»)', 'type' => 'check']] : []),
             ['name' => 'orden', 'label' => 'Orden', 'type' => 'number', 'min' => 0, 'max' => 999, 'help' => 'Los números más bajos salen primero. El primero de cada continente se muestra ampliado.'],
             ['name' => 'resumen', 'label' => 'Resumen (genérico, sin rutas típicas)', 'type' => 'textarea', 'required' => true, 'max' => 600, 'help' => 'Unas 50 palabras de lo que se puede descubrir. Sin precios, fechas ni promesas.'],
             ...self::pageFields(),
@@ -54,6 +55,19 @@ final class CountriesController extends CrudController
             ['name' => 'seo_desc', 'label' => 'Descripción para buscadores (opcional)', 'type' => 'textarea', 'max' => 255, 'help' => 'Si lo dejas vacío se usa el resumen.'],
             ['name' => 'publicado', 'label' => 'Publicado (visible en la web)', 'type' => 'check'],
         ];
+    }
+
+    /** @return array<string,string> */
+    private static function continentOptions(?array $row): array
+    {
+        $o = [];
+        foreach (\App\Repositories\Continents::all() as $c) {
+            $o[(string) $c['slug']] = $c['nombre'] . ((int) $c['publicado'] === 1 ? '' : ' (oculto)');
+        }
+        if ($row && !isset($o[(string) $row['continente']])) {
+            $o[(string) $row['continente']] = \App\Repositories\Continents::label((string) $row['continente']) . ' (sin definir)';
+        }
+        return $o;
     }
 
     /** Campos de la plantilla ampliada de la página de país. Solo existen si ya se importó la actualización de la base de datos. */

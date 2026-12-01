@@ -13,7 +13,7 @@ final class RequestValidator
 
     /**
      * @param array<string,mixed>   $in  datos recibidos (normalmente $_POST)
-     * @param array<string,string>  $countries  slug => continente de los países publicados
+     * @param array<string,bool>  $countries  slug => true si es un viaje largo (sin fin de semana largo), de los países publicados
      * @param array<int,string>     $interests  id => nombre de las opciones activas
      * @param array<string,string>  $months     'YYYY-MM' => etiqueta
      * @return array{errors: array<string,string>, data: array<string,mixed>}
@@ -35,7 +35,7 @@ final class RequestValidator
         $d['destinos'] = $dest;
         $sur = false;
         foreach ($dest as $s) {
-            if (($countries[$s] ?? '') === 'sudamerica') {
+            if (!empty($countries[$s])) {
                 $sur = true;
             }
         }
@@ -52,8 +52,8 @@ final class RequestValidator
             $dur = '';
         }
         if ($dur === 'finde' && $sur) {
-            // Con algún destino de Sudamérica no es viable un fin de semana largo.
-            $err['duracion'] = 'Para Sudamérica hace falta algo más de tiempo. Elige otra duración.';
+            // Con algún destino marcado como «viaje largo» no es viable un fin de semana largo.
+            $err['duracion'] = 'Para ese destino hace falta algo más de tiempo. Elige otra duración.';
             $dur = '';
         }
         $d['meses'] = $meses;

@@ -3,7 +3,7 @@
 ?>
 <div class="page-head">
   <div><h1><?= e($c['plural']) ?></h1><?php if (!empty($c['intro'])): ?><p class="sub"><?= e($c['intro']) ?></p><?php endif; ?></div>
-  <?php if (!empty($c['create'])): ?><div class="actions"><a class="btn" href="<?= e($c['path']) ?>/nuevo"><?= e($c['create']) ?></a></div><?php endif; ?>
+  <?php if (!empty($c['create']) || !empty($c['links'])): ?><div class="actions"><?php foreach ($c['links'] ?? [] as [$lh, $ll]): ?><a class="btn ghost" href="<?= e($lh) ?>"><?= e($ll) ?></a> <?php endforeach; ?><?php if (!empty($c['create'])): ?><a class="btn" href="<?= e($c['path']) ?>/nuevo"><?= e($c['create']) ?></a><?php endif; ?></div><?php endif; ?>
 </div>
 <?php if ($rows): ?>
 <div class="table-wrap"><table class="t">

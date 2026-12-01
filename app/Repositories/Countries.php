@@ -4,32 +4,40 @@ declare(strict_types=1);
 namespace App\Repositories;
 
 use App\Core\Database;
+use App\Core\Schema;
 use App\Services\CountryContent;
 
 final class Countries
 {
-    /** @return array{sudamerica: list<array>, europa: list<array>} */
+    /**
+     * Destinos publicados agrupados por continente, en el orden del panel. Solo aparecen los continentes publicados
+     * que tienen al menos un destino publicado.
+     * @return array<string, list<array>>
+     */
     public static function byContinent(): array
     {
-        $out = ['sudamerica' => [], 'europa' => []];
-        $rows = Database::all(
-            'SELECT id, slug, nombre, continente, resumen, foto, foto_pos, foto_alt
-               FROM countries WHERE publicado = 1 ORDER BY continente, orden, nombre'
-        );
-        foreach ($rows as $r) {
-            $out[$r['continente']][] = $r;
+        $out = [];
+        foreach (Continents::published() as $c) {
+            $out[(string) $c['slug']] = [];
         }
-        return $out;
+        foreach (self::all() as $r) {
+            if (isset($out[$r['continente']])) {
+                $out[$r['continente']][] = $r;
+            }
+        }
+        return array_filter($out, static fn(array $list): bool => $list !== []);
     }
 
-    /** @return list<array> */
+    /** @return list<array> destinos publicados de continentes publicados, ordenados por continente, orden y nombre */
     public static function all(): array
     {
-        return Database::all(
-            'SELECT id, slug, nombre, continente, resumen, foto, foto_pos, foto_alt
-               FROM countries WHERE publicado = 1
-              ORDER BY FIELD(continente, "sudamerica", "europa"), orden, nombre'
+        $rows = Database::all(
+            'SELECT id, slug, nombre, continente, ' . (Schema::hasColumn('countries', 'viaje_largo') ? 'viaje_largo' : "(continente = 'sudamerica') AS viaje_largo")
+            . ', resumen, foto, foto_pos, foto_alt FROM countries WHERE publicado = 1 ORDER BY orden, nombre'
         );
+        $rows = array_values(array_filter($rows, static fn(array $r): bool => Continents::isPublished((string) $r['continente'])));
+        usort($rows, static fn(array $a, array $b): int => Continents::position((string) $a['continente']) <=> Continents::position((string) $b['continente']));
+        return $rows;
     }
 
     public static function find(string $slug): ?array
@@ -75,6 +83,6 @@ final class Countries
 
     public static function continentLabel(string $c): string
     {
-        return $c === 'sudamerica' ? 'Sudamérica' : 'Europa';
+        return Continents::label($c);
     }
 }

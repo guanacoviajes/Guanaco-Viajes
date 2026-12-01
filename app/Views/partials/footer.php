@@ -14,8 +14,9 @@ $mail  = Settings::get('site.email');
       </div>
       <div>
         <h2>Destinos</h2>
-        <a href="/destinos/sudamerica">Sudamérica</a>
-        <a href="/destinos/europa">Europa</a>
+        <?php foreach (\App\Repositories\Countries::byContinent() as $key => $lista): ?>
+        <a href="/destinos/<?= e($key) ?>"><?= e(\App\Repositories\Continents::label($key)) ?></a>
+        <?php endforeach; ?>
       </div>
       <div>
         <h2>Viajes</h2>

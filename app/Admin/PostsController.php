@@ -47,7 +47,7 @@ final class PostsController extends CrudController
     protected function fields(?array $row): array
     {
         $todos = [];
-        foreach (\App\Core\Database::all('SELECT id, nombre, publicado FROM countries ORDER BY FIELD(continente, "sudamerica", "europa"), orden, nombre') as $c) {
+        foreach (\App\Core\Database::all('SELECT id, nombre, publicado FROM countries ORDER BY ' . \App\Repositories\Continents::orderSql() . ', orden, nombre') as $c) {
             $todos[(string) $c['id']] = $c['nombre'] . ((int) $c['publicado'] === 1 ? '' : ' (oculto)');
         }
         if (Posts::hasPivot()) {

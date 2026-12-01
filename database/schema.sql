@@ -12,12 +12,28 @@ CREATE TABLE IF NOT EXISTS settings (
   PRIMARY KEY (clave)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Continentes (editables desde el panel; un continente sin destinos publicados no se ve en la web)
+CREATE TABLE IF NOT EXISTS continents (
+  id          INT UNSIGNED  NOT NULL AUTO_INCREMENT,
+  slug        VARCHAR(60)   NOT NULL,
+  nombre      VARCHAR(80)   NOT NULL,
+  orden       SMALLINT      NOT NULL DEFAULT 0,
+  seo_title   VARCHAR(160)  NULL,
+  seo_desc    VARCHAR(255)  NULL,
+  publicado   TINYINT(1)    NOT NULL DEFAULT 1,
+  created_at  TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at  TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_continents_slug (slug)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Países (destinos)
 CREATE TABLE IF NOT EXISTS countries (
   id          INT UNSIGNED  NOT NULL AUTO_INCREMENT,
   slug        VARCHAR(60)   NOT NULL,
   nombre      VARCHAR(80)   NOT NULL,
-  continente  ENUM('sudamerica','europa') NOT NULL,
+  continente  VARCHAR(60)   NOT NULL,   -- slug de un continente (tabla continents)
+  viaje_largo TINYINT(1)    NOT NULL DEFAULT 0,   -- 1: el formulario no ofrece «fin de semana largo»
   orden       SMALLINT      NOT NULL DEFAULT 0,
   resumen     TEXT          NOT NULL,
   entrada     TEXT          NULL,   -- texto de apertura de la página (2-3 frases)
