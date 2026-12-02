@@ -950,3 +950,10 @@ section:has(+ .como){padding-bottom:52px}
   .gx-facts .f:nth-child(2n+1){border-left:0;padding-left:0}
   .gx .lead p{font-size:18px}
 }
+
+/* Blog: categoría «General» y botón «Más artículos» */
+.tag.gen{color:var(--oliva)}
+a.tag.gen:hover{text-decoration:underline!important}
+.mas{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:56px;padding-bottom:72px}
+.mas-volver{font:600 14px var(--sans);color:var(--carbon)}
+.mas .btn[aria-busy="true"]{opacity:.6;pointer-events:none}

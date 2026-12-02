@@ -92,6 +92,7 @@ final class SettingsRegistry
                 'contacto.enfasis'  => $t('Contacto: parte en cursiva', 'Escríbenos.'),
                 'contacto.lead'     => $a('Contacto: frase de apoyo', 'Para una pregunta rápida, por el canal que prefieras. Si quieres que te diseñemos un viaje, pide tu presupuesto.'),
                 'blog.titulo'       => $t('Blog: título', 'Historias de'),
+                'blog.general'      => $t('Blog: nombre de la categoría de los artículos sin país', 'General'),
                 'blog.enfasis'      => $t('Blog: parte en cursiva', 'viaje'),
                 'blog.vacio.titulo' => $t('Blog sin artículos: título', 'Todavía no hay historias por aquí.'),
                 'blog.vacio.texto'  => $a('Blog sin artículos: texto', 'Estamos preparando los primeros artículos. Mientras tanto, cuéntanos tu idea de viaje.'),

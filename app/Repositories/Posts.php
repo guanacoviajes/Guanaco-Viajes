@@ -28,17 +28,38 @@ final class Posts
             : ' AND p.country_id = ?';
     }
 
+    /** Condición SQL «el artículo no está asociado a ningún país» (categoría General). */
+    private static function noCountry(): string
+    {
+        return ' AND p.country_id IS NULL' . (self::hasPivot() ? ' AND NOT EXISTS (SELECT 1 FROM post_countries pc WHERE pc.post_id = p.id)' : '');
+    }
+
+    /** Nombre de la categoría de los artículos sin país (editable en «Textos y ajustes»). */
+    public static function generalLabel(): string
+    {
+        $l = trim(Settings::get('blog.general', 'General'));
+        return $l !== '' ? $l : 'General';
+    }
+
+    /** ¿Hay artículos publicados sin país? (para enseñar el filtro «General») */
+    public static function hasGeneral(): bool
+    {
+        return (int) Database::value('SELECT COUNT(*) FROM posts p WHERE ' . self::VISIBLE . self::noCountry()) > 0;
+    }
+
     /** @return list<int> parámetros que necesita inCountry() */
     private static function bindCountry(int $countryId): array
     {
         return self::hasPivot() ? [$countryId, $countryId] : [$countryId];
     }
 
-    public static function count(?int $countryId = null): int
+    public static function count(?int $countryId = null, bool $general = false): int
     {
         $sql = 'SELECT COUNT(*) FROM posts p WHERE ' . self::VISIBLE;
         $args = [];
-        if ($countryId !== null) {
+        if ($general) {
+            $sql .= self::noCountry();
+        } elseif ($countryId !== null) {
             $sql .= self::inCountry();
             $args = self::bindCountry($countryId);
         }
@@ -46,12 +67,14 @@ final class Posts
     }
 
     /** @return list<array> */
-    public static function page(int $page, int $perPage, ?int $countryId = null): array
+    public static function page(int $page, int $perPage, ?int $countryId = null, bool $general = false): array
     {
         $sql = 'SELECT p.slug, p.titulo, p.extracto, p.portada, p.portada_alt, p.publicado_en, c.nombre AS pais, c.slug AS pais_slug
                   FROM posts p LEFT JOIN countries c ON c.id = p.country_id WHERE ' . self::VISIBLE;
         $args = [];
-        if ($countryId !== null) {
+        if ($general) {
+            $sql .= self::noCountry();
+        } elseif ($countryId !== null) {
             $sql .= self::inCountry();
             $args = self::bindCountry($countryId);
         }

@@ -250,6 +250,39 @@
     setPaused(paused);
   }
 
+  /* ---------- blog: «Más artículos» añade los 6 siguientes debajo (sin JavaScript lleva a la página siguiente) ---------- */
+  var mas = $('[data-mas]');
+  if (mas && window.fetch && window.DOMParser) {
+    var masLive = $('[data-mas-live]');
+    mas.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (mas.getAttribute('aria-busy') === 'true') { return; }
+      mas.setAttribute('aria-busy', 'true');
+      var texto = mas.textContent;
+      mas.textContent = 'Cargando…';
+      fetch(mas.getAttribute('href'), { credentials: 'same-origin' })
+        .then(function (r) { if (!r.ok) { throw new Error('http'); } return r.text(); })
+        .then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          var grid = $('.bgrid'), nuevos = $$('.bgrid .bc', doc), first = null;
+          if (!grid || !nuevos.length) { throw new Error('vacío'); }
+          nuevos.forEach(function (n, i) { var el = document.importNode(n, true); grid.appendChild(el); if (i === 0) { first = el; } });
+          var next = $('[data-mas]', doc);
+          if (next) {
+            mas.setAttribute('href', next.getAttribute('href'));
+            mas.textContent = texto;
+            mas.removeAttribute('aria-busy');
+          } else {
+            mas.style.display = 'none'; // no quedan más: se oculta el botón y se conserva el aire de debajo
+          }
+          if (masLive) { masLive.textContent = 'Se han añadido ' + nuevos.length + (nuevos.length === 1 ? ' artículo.' : ' artículos.'); }
+          var a = first && $('a', first);
+          if (a) { a.focus({ preventScroll: true }); }
+        })
+        .catch(function () { window.location.href = mas.getAttribute('href'); });
+    });
+  }
+
   /* ---------- primer paso del formulario en la home ---------- */
   var hf = $('#home-form');
   if (hf) {

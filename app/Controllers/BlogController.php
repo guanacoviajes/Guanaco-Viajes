@@ -12,32 +12,39 @@ use App\Repositories\Posts;
 
 final class BlogController
 {
-    private const PER_PAGE = 9;
+    private const PER_PAGE = 6;
 
     public function index(Request $r): void
     {
         $slug = isset($_GET['pais']) && is_string($_GET['pais']) && preg_match('/^[a-z0-9-]+$/', $_GET['pais']) ? $_GET['pais'] : null;
-        $country = $slug ? Countries::find($slug) : null;
+        $general = $slug === 'general'; // categoría de los artículos sin país
+        $country = ($slug && !$general) ? Countries::find($slug) : null;
         $countryId = $country ? (int) $country['id'] : null;
-        $total = Posts::count($countryId);
+        $total = Posts::count($countryId, $general);
         $pages = max(1, (int) ceil($total / self::PER_PAGE));
         $page = isset($_GET['page']) ? max(1, (int) $_GET['page']) : 1;
         if ($page > $pages) {
             Http::redirect('/blog' . ($slug ? '?pais=' . $slug : ''), 302);
         }
         echo View::render('pages/blog', [
-            'posts'   => Posts::page($page, self::PER_PAGE, $countryId),
+            'posts'   => Posts::page($page, self::PER_PAGE, $countryId, $general),
             'filtro'  => Posts::countriesWithPosts(),
-            'paisSel' => $country ? $country['slug'] : null,
+            'hayGeneral' => Posts::hasGeneral(),
+            'paisSel' => $general ? 'general' : ($country ? $country['slug'] : null),
             'page'    => $page,
             'pages'   => $pages,
         ], [
-            ...($country
+            ...($general
+                ? [
+                    'title'       => Posts::generalLabel() . ' · Blog · Guanaco Viajes',
+                    'description' => 'Ideas, consejos y reflexiones para viajar con curiosidad, sin depender de un destino concreto.',
+                ]
+                : ($country
                 ? [
                     'title'       => 'Historias de ' . $country['nombre'] . ' · Blog · Guanaco Viajes',
                     'description' => 'Historias, ideas y rincones de ' . $country['nombre'] . ' para viajar con curiosidad.',
                 ]
-                : Seo::page('blog', 'Blog de viajes: historias e ideas · Guanaco Viajes', 'Historias, ideas y rincones de Sudamérica y Europa para viajar con curiosidad, contados por quien los ha recorrido.')),
+                : Seo::page('blog', 'Blog de viajes: historias e ideas · Guanaco Viajes', 'Historias, ideas y rincones de Sudamérica y Europa para viajar con curiosidad, contados por quien los ha recorrido.'))),
             // las páginas filtradas o paginadas no compiten con la principal
             'robots'      => ($slug || $page > 1) ? 'noindex,follow' : 'index,follow',
             'canonical'   => rtrim((string) config('app.url'), '/') . '/blog',
@@ -60,7 +67,7 @@ final class BlogController
             'og_image'    => $post['portada'] ?: '/assets/img/seed/foto-5.jpg',
             'og_alt'      => $post['portada'] !== '' ? $post['portada_alt'] : '',
             'og_type'     => 'article',
-            'article'     => ['published' => $pub, 'modified' => $mod, 'section' => (string) ($post['pais'] ?? '')],
+            'article'     => ['published' => $pub, 'modified' => $mod, 'section' => (string) (($post['pais'] ?? '') !== '' ? $post['pais'] : Posts::generalLabel())],
             'schema'      => [[
                 '@type'            => 'BlogPosting',
                 '@id'              => $url . '#articulo',
@@ -73,7 +80,7 @@ final class BlogController
                 'inLanguage'       => 'es-ES',
                 'author'           => ['@type' => 'Person', 'name' => 'Daniel Conti', 'url' => Seo::base() . '/quienes-somos'],
                 'publisher'        => ['@id' => Seo::base() . '/#organizacion'],
-            ] + (!empty($post['pais']) ? ['articleSection' => $post['pais']] : [])],
+            ] + ['articleSection' => !empty($post['pais']) ? $post['pais'] : Posts::generalLabel()]],
         ]);
     }
 }
