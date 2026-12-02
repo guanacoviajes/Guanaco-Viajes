@@ -8,7 +8,9 @@ use App\Core\Flash;
 use App\Core\Http;
 use App\Core\Request;
 use App\Core\View;
+use App\Core\Text;
 use App\Repositories\Countries;
+use App\Repositories\Departures;
 use App\Repositories\Requests;
 use App\Services\FormGuard;
 use App\Services\FormOptions;
@@ -22,8 +24,20 @@ final class ContactoController
     public function show(Request $r): void
     {
         $this->noCache();
+        $old = Flash::pull('old', []);
+        // Llegada desde la ficha de un viaje en grupo: se deja escrito el comienzo del mensaje
+        if (!$old && isset($_GET['salida']) && is_string($_GET['salida'])) {
+            $s = Departures::findBySlug($_GET['salida']);
+            if ($s !== null) {
+                $cuando = Text::rangeEs($s['fecha_inicio'], $s['fecha_fin']);
+                $ref = '«' . $s['titulo'] . '»' . ($cuando !== '' ? ' (' . $cuando . ')' : '');
+                $old['mensaje'] = (($_GET['motivo'] ?? '') === 'duda')
+                    ? "Hola, tengo una duda sobre el viaje en grupo $ref: "
+                    : "Hola, me gustaría reservar plaza en el viaje en grupo $ref. Seríamos ... persona(s).";
+            }
+        }
         echo View::render('pages/contacto', [
-            'old'       => Flash::pull('old', []),
+            'old'       => $old,
             'errors'    => Flash::pull('errors', []),
             'aviso'     => Flash::pull('aviso'),
             'enviado'   => Flash::pull('contacto_ok') === true,

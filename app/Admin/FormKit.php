@@ -126,7 +126,7 @@ final class FormKit
         $list = (string) $f['list'];
         $spec = CountryContent::spec($list);
         $blocks = is_array($val) ? array_values($val) : CountryContent::decode($list, $val);
-        $textareas = ['descripcion' => 2, 'nota' => 2, 'respuesta' => 5];
+        $textareas = ['descripcion' => 2, 'nota' => 2, 'respuesta' => 5, 'texto' => 3];
         $o = '<fieldset class="f blocks' . ($err ? ' err' : '') . '" data-blocks data-max="' . (int) $spec['max'] . '" data-noun="' . e((string) ($f['noun'] ?? $spec['singular'])) . '">';
         $o .= '<legend><span>' . e((string) $f['label']) . '</span></legend>';
         if (!empty($f['help'])) {
@@ -141,7 +141,7 @@ final class FormKit
                 if ($k === 'foto') {
                     $cur = is_string($b['foto'] ?? null) && preg_match(CountryContent::FOTO_PATTERN, $b['foto']) ? $b['foto'] : '';
                     $nm = e($n) . '[' . $i . ']';
-                    $o .= '<div class="f2 f2-foto"><label for="' . $id . '"><span>Foto de la zona <em>(opcional)</em></span></label><div class="imgbox"><img id="prev-' . $id . '" src="' . e($cur === '' ? '' : '/' . $cur) . '" alt=""' . ($cur === '' ? ' hidden' : '') . '>'
+                    $o .= '<div class="f2 f2-foto"><label for="' . $id . '"><span>Foto <em>(opcional)</em></span></label><div class="imgbox"><img id="prev-' . $id . '" src="' . e($cur === '' ? '' : '/' . $cur) . '" alt=""' . ($cur === '' ? ' hidden' : '') . '>'
                         . '<div class="ctl"><input type="file" id="' . $id . '" name="' . $nm . '[foto]" accept="image/jpeg,image/png,image/webp" data-preview="#prev-' . $id . '">'
                         . '<input type="hidden" name="' . $nm . '[foto_actual]" value="' . e($cur) . '">'
                         . ($cur !== '' ? '<label class="check" style="margin:6px 0 0"><input type="checkbox" name="' . $nm . '[foto_quitar]" value="1"> Quitar la foto actual</label>' : '')
@@ -259,7 +259,7 @@ final class FormKit
                             if ($up !== null) {
                                 $r = ImageService::store($up, ($post['grade_' . $n] ?? '1') === '1');
                                 if ($r['error'] !== null) {
-                                    $fotoErr ??= 'Foto de la zona ' . ((int) $i + 1) . ': ' . $r['error'];
+                                    $fotoErr ??= 'Foto (' . CountryContent::spec((string) $f['list'])['singular'] . ' ' . ((int) $i + 1) . '): ' . $r['error'];
                                     $rawBlocks[$i]['foto'] = '';
                                 } else {
                                     $rawBlocks[$i]['foto'] = $r['path'];

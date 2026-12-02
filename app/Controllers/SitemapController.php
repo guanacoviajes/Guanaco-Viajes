@@ -24,6 +24,13 @@ final class SitemapController
                 $urls[] = ['/destinos/' . $c['continente'] . '/' . $c['slug'], $c['updated_at'], $c['foto']];
             }
         }
+        if (\App\Repositories\Departures::hasDetail()) {
+            foreach (\App\Repositories\Departures::published() as $d) {
+                if (!empty($d['slug'])) {
+                    $urls[] = ['/viajes-en-grupo/' . $d['slug'], null, $d['foto'] ?: null];
+                }
+            }
+        }
         foreach (Database::all('SELECT slug, updated_at, portada FROM posts WHERE publicado = 1 AND (publicado_en IS NULL OR publicado_en <= NOW()) ORDER BY publicado_en DESC') as $p) {
             $urls[] = ['/blog/' . $p['slug'], $p['updated_at'], $p['portada']];
         }

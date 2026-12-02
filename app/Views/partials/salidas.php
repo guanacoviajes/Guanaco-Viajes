@@ -13,7 +13,11 @@ use App\Core\Text;
     </div>
     <?php if ($d['descripcion'] !== ''): ?><p class="dsc"><?= e($d['descripcion']) ?></p><?php endif; ?>
     <?php if ($d['precio_desde'] !== ''): ?><div class="precio">Desde <?= e($d['precio_desde']) ?></div><?php endif; ?>
+    <?php if (!empty($d['slug'])): ?>
+    <a class="btn b2" href="/viajes-en-grupo/<?= e($d['slug']) ?>">Ver el viaje</a>
+    <?php else: ?>
     <a class="btn b2" href="/presupuesto?pais=<?= e($d['pais_slug'] ?? '') ?>">Consultar esta salida</a>
+    <?php endif; ?>
   </article>
   <?php endforeach; ?>
 </div>

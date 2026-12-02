@@ -160,17 +160,32 @@ CREATE TABLE IF NOT EXISTS departures (
   id            INT UNSIGNED  NOT NULL AUTO_INCREMENT,
   country_id    INT UNSIGNED  NULL,
   titulo        VARCHAR(160)  NOT NULL,
+  slug          VARCHAR(80)   NULL,
   descripcion   TEXT          NOT NULL,
   fecha_inicio  DATE          NULL,
   fecha_fin     DATE          NULL,
   plazas_texto  VARCHAR(80)   NOT NULL DEFAULT '',
+  duracion      VARCHAR(60)   NOT NULL DEFAULT '',
+  ritmo         VARCHAR(60)   NOT NULL DEFAULT '',
+  lugar_salida  VARCHAR(100)  NOT NULL DEFAULT '',
+  plazas_estado VARCHAR(80)   NOT NULL DEFAULT '',   -- opcional: «Quedan 8»
   precio_desde  VARCHAR(40)   NOT NULL DEFAULT '',
   foto          VARCHAR(255)  NOT NULL DEFAULT '',
   foto_alt      VARCHAR(200)  NOT NULL DEFAULT '',
+  foto_pos      VARCHAR(30)   NOT NULL DEFAULT '50% 50%',
+  intro         TEXT          NULL,
+  lugares       TEXT          NULL,   -- JSON: [{nombre, descripcion, foto}]
+  incluye       TEXT          NULL,   -- una línea por elemento
+  no_incluye    TEXT          NULL,
+  condiciones   TEXT          NULL,   -- JSON: [{etiqueta, texto}]
+  faqs          TEXT          NULL,   -- JSON: [{pregunta, respuesta}]
+  seo_title     VARCHAR(160)  NULL,
+  seo_desc      VARCHAR(255)  NULL,
   publicada     TINYINT(1)    NOT NULL DEFAULT 0,
   orden         SMALLINT      NOT NULL DEFAULT 0,
   created_at    TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
+  UNIQUE KEY uq_dep_slug (slug),
   KEY idx_dep_pub (publicada, fecha_inicio),
   KEY idx_dep_country (country_id),
   CONSTRAINT fk_dep_country FOREIGN KEY (country_id) REFERENCES countries (id) ON DELETE SET NULL

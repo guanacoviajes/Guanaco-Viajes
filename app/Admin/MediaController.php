@@ -37,6 +37,13 @@ final class MediaController extends AdminController
         foreach (Database::all('SELECT titulo, foto FROM trip_types') as $r) { $add($r['foto'], 'Tipo de viaje: ' . $r['titulo']); }
         foreach (Database::all('SELECT titulo, portada FROM posts') as $r) { $add($r['portada'], 'Artículo: ' . $r['titulo']); }
         foreach (Database::all('SELECT titulo, foto FROM departures') as $r) { $add($r['foto'], 'Salida: ' . $r['titulo']); }
+        if (Schema::hasColumn('departures', 'lugares')) {
+            foreach (Database::all("SELECT titulo, lugares FROM departures WHERE lugares IS NOT NULL AND lugares <> ''") as $r) {
+                foreach (CountryContent::decode('lugares', $r['lugares']) as $l) {
+                    $add($l['foto'], 'Lugar «' . $l['nombre'] . '» de la salida ' . $r['titulo']);
+                }
+            }
+        }
         foreach (Database::all("SELECT clave, valor FROM settings WHERE valor LIKE 'uploads/%'") as $r) { $add($r['valor'], 'Ajuste: ' . $r['clave']); }
         return $use;
     }

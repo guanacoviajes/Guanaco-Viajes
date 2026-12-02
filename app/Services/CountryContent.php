@@ -27,6 +27,15 @@ final class CountryContent
                 'epoca'       => ['Cuándo ir (época recomendada)', 80, false],
                 'foto'        => ['Foto', 255, false],   // ruta de una imagen ya subida (la sube el panel, no se escribe a mano)
             ]],
+            'lugares' => ['max' => 8, 'singular' => 'lugar', 'cols' => [
+                'nombre'      => ['Nombre del lugar', 60, true],
+                'descripcion' => ['Descripción breve', 160, false],
+                'foto'        => ['Foto', 255, false],
+            ]],
+            'condiciones' => ['max' => 8, 'singular' => 'condición', 'cols' => [
+                'etiqueta' => ['Título (por ejemplo: Reserva)', 40, true],
+                'texto'    => ['Texto', 500, true],
+            ]],
             'faqs' => ['max' => self::MAX_FAQ, 'singular' => 'pregunta', 'cols' => [
                 'pregunta'  => ['Pregunta', 160, true],
                 'respuesta' => ['Respuesta', 1000, true],

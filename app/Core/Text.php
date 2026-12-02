@@ -65,6 +65,32 @@ final class Text
         return (int) date('j', $t) . ' de ' . $m[(int) date('n', $t) - 1] . ' de ' . date('Y', $t);
     }
 
+    /** Dirección web a partir de un texto: «Perú en grupo» → «peru-en-grupo» (solo a-z, 0-9 y guiones). */
+    public static function slug(string $text, int $max = 80): string
+    {
+        $s = mb_strtolower(trim($text));
+        $s = strtr($s, ['á' => 'a', 'à' => 'a', 'ä' => 'a', 'â' => 'a', 'é' => 'e', 'è' => 'e', 'ë' => 'e', 'ê' => 'e', 'í' => 'i', 'ì' => 'i', 'ï' => 'i', 'î' => 'i',
+            'ó' => 'o', 'ò' => 'o', 'ö' => 'o', 'ô' => 'o', 'ú' => 'u', 'ù' => 'u', 'ü' => 'u', 'û' => 'u', 'ñ' => 'n', 'ç' => 'c']);
+        $s = trim((string) preg_replace('/[^a-z0-9]+/', '-', $s), '-');
+        return rtrim(substr($s, 0, $max), '-');
+    }
+
+    /** Líneas no vacías de un texto (para listas «una por línea»), con tope de líneas y de longitud. @return list<string> */
+    public static function lines(?string $text, int $maxLines = 12, int $maxLen = 140): array
+    {
+        $out = [];
+        foreach (preg_split('/\R/u', (string) $text) ?: [] as $l) {
+            $l = trim((string) preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $l));
+            if ($l !== '') {
+                $out[] = mb_substr($l, 0, $maxLen);
+            }
+            if (count($out) >= $maxLines) {
+                break;
+            }
+        }
+        return $out;
+    }
+
     /** Rango de fechas corto: «12 – 24 de mayo de 2027». */
     public static function rangeEs(?string $a, ?string $b): string
     {

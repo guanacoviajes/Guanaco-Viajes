@@ -14,9 +14,6 @@ $S = static fn(string $k, string $d = ''): string => Settings::get($k, $d);
 </header>
 
 <section class="sec">
-  <div class="wrap intro">
-    <p class="big"><?= e($S('grupo.intro', 'Creamos viajes en grupo para quienes disfrutan compartiendo el camino con otras personas. Propuestas que buscan ir un poco más allá de lo que todo el mundo hace.')) ?></p>
-  </div>
   <div class="wrap">
     <?php if ($salidas): ?>
     <?= \App\Core\View::partial('partials/salidas', ['salidas' => $salidas]) ?>

@@ -47,6 +47,42 @@ final class PagesController
         ]);
     }
 
+    /** Ficha de un viaje en grupo: /viajes-en-grupo/balcanes */
+    public function salida(Request $r, string $slug): void
+    {
+        $d = Departures::findBySlug($slug) ?? Http::notFound();
+        $c = [
+            'lugares'     => \App\Services\CountryContent::decode('lugares', $d['lugares'] ?? null),
+            'incluye'     => \App\Core\Text::lines($d['incluye'] ?? null),
+            'no_incluye'  => \App\Core\Text::lines($d['no_incluye'] ?? null),
+            'condiciones' => \App\Services\CountryContent::decode('condiciones', $d['condiciones'] ?? null),
+            'faqs'        => \App\Services\CountryContent::decode('faqs', $d['faqs'] ?? null),
+        ];
+        $url = Seo::base() . '/viajes-en-grupo/' . $d['slug'];
+        $schema = [[
+            '@type'       => 'TouristTrip',
+            'name'        => $d['titulo'],
+            'description' => Seo::clip((string) ($d['descripcion'] ?: $d['intro']), 300),
+            'url'         => $url,
+            'image'       => $d['foto'] !== '' ? Seo::abs((string) $d['foto']) : null,
+            'touristType' => 'Viaje en grupo',
+            'provider'    => ['@id' => Seo::base() . '/#organizacion'],
+        ]];
+        $schema[0] = array_filter($schema[0], static fn($v) => $v !== null);
+        if ($c['faqs'] !== []) {
+            $schema[] = Seo::faqPage($c['faqs']);
+        }
+        echo View::render('pages/salida', ['d' => $d, 'c' => $c], [
+            'title'       => trim((string) $d['seo_title']) !== '' ? (string) $d['seo_title'] : $d['titulo'] . ' · Viaje en grupo · Guanaco Viajes',
+            'description' => trim((string) $d['seo_desc']) !== '' ? (string) $d['seo_desc'] : Seo::clip((string) ($d['descripcion'] ?: ('Viaje en grupo: ' . $d['titulo'])), 155),
+            'og_image'    => $d['foto'],
+            'og_alt'      => $d['foto_alt'],
+            'franja'      => false,
+            'canonical'   => $url,
+            'schema'      => $schema,
+        ]);
+    }
+
     public function grupo(Request $r): void
     {
         $tipo = self::tipo('viajes-en-grupo');

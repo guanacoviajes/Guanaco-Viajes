@@ -1,5 +1,14 @@
 # Actualizar la web en Hostinger (hPanel) · guía paso a paso
 
+> **Actualización «Fichas de los viajes en grupo» (2026-12-02) · lleva SQL:** cada salida de *Viajes en grupo* tiene su propia página (por ejemplo `/viajes-en-grupo/balcanes`) con el viaje, los lugares con foto, qué incluye, precio y condiciones y preguntas; el botón de la tarjeta pasa a «Ver el viaje» y desaparece el texto de apertura de la página general. Pasos:
+> 1. **Copia de seguridad** de la base de datos (paso 1 de esta guía), en la base que pone `config/config.php`.
+> 2. **Sube los archivos** del ZIP (paso 3), sin tocar `config`. Hasta que importes el SQL, la web sigue como antes (las tarjetas llevan a «Pide tu presupuesto» y no existen las fichas).
+> 3. **Importa `database/actualizaciones/2026-12-02-viajes-en-grupo.sql`** (phpMyAdmin → Importar). **Una sola vez.** Solo añade campos opcionales a las salidas: no borra ni cambia nada.
+> 4. En el panel, *Viajes en grupo → cada salida*: rellena la dirección web (se genera sola a partir del título: «Balcanes en grupo» → `balcanes`), duración, ritmo, salida y regreso, plazas libres (opcional, «Quedan 8»), presentación, lugares con foto, qué incluye / no incluye, precio y condiciones y preguntas. **Lo que dejes vacío no se muestra.**
+> 5. Los botones «Quiero reservar mi plaza» y «Tengo una duda» abren el formulario de contacto con el mensaje ya empezado («Hola, me gustaría reservar plaza en el viaje en grupo «Balcanes en grupo» (…)»), así la solicitud te llega con el viaje indicado.
+>
+> **Volver atrás:** `database/actualizaciones/2026-12-02-viajes-en-grupo-VOLVER-ATRAS.sql` (quita los campos nuevos; se pierde lo escrito en ellos) y los archivos anteriores. Archivos que cambian: `app/Views/pages/salida.php` (nuevo), `grupo.php`, `app/Views/partials/salidas.php`, `app/Controllers/PagesController.php`, `ContactoController.php`, `SitemapController.php`, `app/Repositories/Departures.php`, `app/Admin/DeparturesController.php`, `FormKit.php`, `MediaController.php`, `SettingsRegistry.php`, `app/Services/CountryContent.php`, `app/Core/Text.php`, `app/routes.php`, `public_html/assets/css/app.css` y `database/`.
+
 > **Actualización «Continentes editables» (2026-12-01) · lleva SQL:** los continentes (Sudamérica, Europa y ahora **Asia** y **África**) se gestionan desde el panel, igual que los destinos, y la regla del «fin de semana largo» pasa a ser una casilla de cada destino. Pasos:
 > 1. **Copia de seguridad** de la base de datos de la web (paso 1 de esta guía). Recuerda: la base que usa tu web es la que pone `config/config.php`, hoy `u952513423_guanaco`.
 > 2. **Sube los archivos** del ZIP (paso 3), sin tocar `config`. El orden con el SQL no importa: hasta que importes el SQL la web sigue funcionando con Sudamérica y Europa.

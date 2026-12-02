@@ -70,7 +70,6 @@ final class SettingsRegistry
                 'medida.sit2.boton'   => $t('Segunda: texto del botón', 'Cuéntanos tu idea'),
             ]],
             'grupo' => ['title' => 'Viajes en grupo', 'intro' => 'Las salidas concretas se gestionan en «Viajes en grupo».', 'items' => [
-                'grupo.intro'          => $a('Introducción', 'Creamos viajes en grupo para quienes disfrutan compartiendo el camino con otras personas. Propuestas que buscan ir un poco más allá de lo que todo el mundo hace.'),
                 'grupo.px.sub'         => $t('Texto de los huecos «Próximamente»', 'Destino y fechas por confirmar'),
                 'grupo.cierre.texto'   => $t('Cierre: texto', '¿Prefieres un viaje solo para ti?'),
                 'grupo.cierre.enfasis' => $t('Cierre: parte en cursiva', 'Lo diseñamos a medida.'),

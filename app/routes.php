@@ -15,6 +15,7 @@ $router->get('/', [HomeController::class, 'index']);
 
 $router->get('/viajes-a-medida', [PagesController::class, 'medida']);
 $router->get('/viajes-en-grupo', [PagesController::class, 'grupo']);
+$router->get('/viajes-en-grupo/{slug}', [PagesController::class, 'salida']);
 
 $router->get('/destinos', [DestinosController::class, 'index']);
 $router->get('/destinos/{continente}', [DestinosController::class, 'index']);
