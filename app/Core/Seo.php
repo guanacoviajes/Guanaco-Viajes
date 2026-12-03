@@ -73,7 +73,7 @@ final class Seo
             'name'        => 'Guanaco Viajes',
             'url'         => $base . '/',
             'logo'        => ['@type' => 'ImageObject', 'url' => $base . '/assets/img/logo/guanaco-completo-claro.svg'],
-            'description' => Settings::get('seo.home.description', 'Diseñamos viajes a medida y en grupo por Sudamérica y Europa.'),
+            'description' => Settings::get('seo.home.description', 'Diseñamos viajes a medida y en grupo por Sudamérica, Europa, Asia y África.'),
             'founder'     => ['@type' => 'Person', 'name' => 'Daniel Conti', 'url' => $base . '/quienes-somos'],
             'knowsAbout'  => array_merge(['Viajes a medida', 'Viajes en grupo'], array_map(static fn(string $k): string => 'Viajes por ' . \App\Repositories\Continents::label($k), array_keys(\App\Repositories\Countries::byContinent()))),
             'availableLanguage' => 'es',

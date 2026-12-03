@@ -22,6 +22,8 @@ final class HomeController
         ], [
             'title'       => Settings::get('seo.home.title', 'Viajes a medida por Sudamérica y Europa · Guanaco Viajes'),
             'description' => Settings::get('seo.home.description'),
+            // al compartir el enlace (WhatsApp, redes) el título es más corto y general que el de Google
+            'og_title'    => Settings::get('seo.home.og_title', 'Viajes a medida y en grupo · Guanaco Viajes'),
             'overlay'     => count($slides) > 0,
             'og_image'    => $slides[0]['foto'] ?? '/assets/img/seed/foto-5.jpg',
         ]);

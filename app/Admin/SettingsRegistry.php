@@ -107,7 +107,8 @@ final class SettingsRegistry
             ]],
             'seo' => ['title' => 'Buscadores (SEO) de las páginas principales', 'intro' => 'Lo que aparece en Google al buscar la web. Cada país, artículo y página tiene el suyo en su propia ficha. Consejo: título de 50 a 60 caracteres y descripción de 120 a 155; la expresión «viajes a medida» al principio de los más importantes.', 'items' => [
                 'seo.home.title'       => $t('Inicio · título', 'Viajes a medida por Sudamérica y Europa · Guanaco Viajes', '', true),
-                'seo.home.description' => $a('Inicio · descripción', 'Diseñamos viajes a medida y en grupo por Sudamérica y Europa. Cuéntanos tu idea y la convertimos en un viaje pensado para ti.'),
+                'seo.home.og_title'    => $t('Inicio · título al compartir el enlace (WhatsApp y redes)', 'Viajes a medida y en grupo · Guanaco Viajes'),
+                'seo.home.description' => $a('Inicio · descripción', 'Diseñamos viajes a medida y en grupo por Sudamérica, Europa, Asia y África. Cuéntanos tu idea y la convertimos en un viaje pensado para ti.'),
                 'seo.medida.title'       => $t('Viajes a medida · título', 'Viajes personalizados a medida · Guanaco Viajes'),
                 'seo.medida.description' => $a('Viajes a medida · descripción', 'Diseñamos viajes a medida por Sudamérica y Europa. Tú traes la idea, aunque sea solo una inquietud, y la convertimos en un viaje pensado para ti.'),
                 'seo.grupo.title'       => $t('Viajes en grupo · título', 'Viajes en grupo con personalidad · Guanaco Viajes'),

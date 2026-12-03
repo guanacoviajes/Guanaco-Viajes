@@ -24,7 +24,7 @@ $desc      = (string) $meta['description'];
 <meta property="og:type" content="<?= e($ogType) ?>">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Guanaco Viajes">
-<meta property="og:title" content="<?= e($meta['title']) ?>">
+<meta property="og:title" content="<?= e($meta['og_title'] ?? $meta['title']) ?>">
 <?php if ($desc !== ''): ?><meta property="og:description" content="<?= e($desc) ?>">
 <?php endif; ?>
 <meta property="og:url" content="<?= e($canonical) ?>">
@@ -38,7 +38,7 @@ $desc      = (string) $meta['description'];
 <?php if (!empty($ar['section'])): ?><meta property="article:section" content="<?= e($ar['section']) ?>">
 <?php endif; endif; ?>
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="<?= e($meta['title']) ?>">
+<meta name="twitter:title" content="<?= e($meta['og_title'] ?? $meta['title']) ?>">
 <?php if ($desc !== ''): ?><meta name="twitter:description" content="<?= e($desc) ?>">
 <?php endif; ?>
 <meta name="twitter:image" content="<?= e($ogImage) ?>">
