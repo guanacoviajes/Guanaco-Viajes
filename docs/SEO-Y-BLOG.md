@@ -19,7 +19,7 @@ El blog **no compite** con las páginas de país: las alimenta. Cada artículo e
 ## 2. Qué se ha trabajado (y ya está en la web)
 
 **Títulos y descripciones**
-- Inicio: «Viajes a medida por Sudamérica y Europa · Guanaco Viajes».
+- Inicio: «Viajes a medida y en grupo · Guanaco Viajes».
 - Viajes a medida: «Viajes personalizados a medida · Guanaco Viajes».
 - Cada país: «Viajes a medida a **{País}** · Guanaco Viajes», con descripción que empieza por «Diseñamos tu viaje a medida a {País}…».
 - Cada continente: «Viajes a medida a Sudamérica» / «a Europa», con «viajes a medida por Sudamérica» en la descripción para cubrir las dos formas de buscar.

@@ -20,7 +20,7 @@ final class HomeController
             'paises'    => Countries::byContinent(),
             'posts'     => Content::latestPosts(3),
         ], [
-            'title'       => Settings::get('seo.home.title', 'Viajes a medida por Sudamérica y Europa · Guanaco Viajes'),
+            'title'       => Settings::get('seo.home.title', 'Viajes a medida y en grupo · Guanaco Viajes'),
             'description' => Settings::get('seo.home.description'),
             // al compartir el enlace (WhatsApp, redes) el título es más corto y general que el de Google
             'og_title'    => Settings::get('seo.home.og_title', 'Viajes a medida y en grupo · Guanaco Viajes'),
