@@ -118,7 +118,7 @@ $quienFoto = $S('home.quien.foto');
       <article class="bc">
         <a href="/blog/<?= e($p['slug']) ?>">
           <?php if ($p['portada'] !== ''): ?><span class="bph"><?= img($p['portada'], $p['portada_alt'], ['sizes' => '(max-width: 820px) 100vw, 33vw']) ?></span><?php endif; ?>
-          <?php if (!empty($p['pais'])): ?><span class="tag"><?= e($p['pais']) ?></span><?php endif; ?>
+          <?php if (!empty($p['pais'])): ?><span class="tag"><?= e($p['pais']) ?></span><?php else: ?><span class="tag gen"><?= e(\App\Repositories\Posts::generalLabel()) ?></span><?php endif; ?>
           <h3><?= e($p['titulo']) ?></h3>
         </a>
       </article>
