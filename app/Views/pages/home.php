@@ -18,7 +18,7 @@ $quienFoto = $S('home.quien.foto');
   <div class="slide<?= $i === 0 ? ' is-active' : '' ?>" data-tone="<?= e($s['tono_menu']) ?>"
        role="group" aria-roledescription="diapositiva" aria-label="<?= $i + 1 ?> de <?= count($slides) ?>"
        <?= $i === 0 ? '' : 'inert aria-hidden="true"' ?>>
-    <?= img($s['foto'], $s['foto_alt'], ['class' => 'slide-img', 'pos' => $s['foto_pos'], 'eager' => $i === 0, 'sizes' => '100vw']) ?>
+    <?= img($s['foto'], $s['foto_alt'], ['class' => 'slide-img', 'pos' => $s['foto_pos'], 'eager' => $i === 0, 'low' => $i > 0, 'sizes' => '(max-width: 820px) 100vw@h660, 100vw']) ?>
     <div class="blk">
       <div class="blk-txt">
         <?php if ($s['kicker'] !== ''): ?><div class="kick"><?= e($s['kicker']) ?></div><?php endif; ?>

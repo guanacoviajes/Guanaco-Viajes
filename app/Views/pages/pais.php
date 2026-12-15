@@ -16,7 +16,7 @@ $zonSub    = (string) preg_replace_callback('/\{pa[ií]s\}/iu', static fn() => $
 ?>
 <?= \App\Core\View::partial('partials/crumbs', ['items' => [['Destinos', '/destinos'], [$label, '/destinos/' . $pais['continente']], [$pais['nombre'], null]]]) ?>
 <header class="phero phero-pais">
-  <?= img($pais['foto'], $pais['foto_alt'], ['pos' => $pais['foto_pos'], 'eager' => true, 'sizes' => '100vw']) ?>
+  <?= img($pais['foto'], $pais['foto_alt'], ['pos' => $pais['foto_pos'], 'eager' => true, 'sizes' => '(max-width: 820px) 100vw@h300, 100vw']) ?>
   <div class="blk">
     <div class="kick">Viajes a medida · <?= e($label) ?></div>
     <h1><?= e($pais['nombre']) ?></h1>
@@ -121,7 +121,7 @@ $zonSub    = (string) preg_replace_callback('/\{pa[ií]s\}/iu', static fn() => $
       <div class="cards">
         <?php foreach ($otros as $o): ?>
         <a class="card" href="/destinos/<?= e($o['continente']) ?>/<?= e($o['slug']) ?>">
-          <span class="ph"><?= img($o['foto'], $o['foto_alt'], ['pos' => $o['foto_pos'], 'sizes' => '(max-width: 820px) 74vw, 22vw']) ?></span>
+          <span class="ph"><?= img($o['foto'], $o['foto_alt'], ['pos' => $o['foto_pos'], 'sizes' => '(max-width: 820px) 68vw@r0.75, 290px@r0.75']) ?></span>
           <span class="cn"><?= e($o['nombre']) ?></span>
         </a>
         <?php endforeach; ?>

@@ -21,7 +21,7 @@ $activo = isset($activo, $cont[$activo]) ? $activo : (string) array_key_first($c
     <div class="cards">
       <?php foreach ($paises[$key] as $j => $p): ?>
       <a class="card<?= $resumen && $j === 0 ? ' x' : '' ?>" href="/destinos/<?= e($key) ?>/<?= e($p['slug']) ?>">
-        <span class="ph"><?= img($p['foto'], $p['foto_alt'], ['pos' => $p['foto_pos'], 'sizes' => '(max-width: 820px) 74vw, 33vw']) ?></span>
+        <span class="ph"><?= img($p['foto'], $p['foto_alt'], ['pos' => $p['foto_pos'], 'sizes' => $resumen ? '(max-width: 820px) 68vw@r0.75, 33vw@r0.6' : '(max-width: 820px) 68vw@r0.75, 290px@r0.75']) ?></span>
         <span class="cn"><?= e($p['nombre']) ?></span>
         <?php if ($resumen): ?><span class="cp"><?= e($p['resumen']) ?></span><?php endif; ?>
       </a>

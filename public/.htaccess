@@ -35,3 +35,9 @@ DirectoryIndex index.php
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
 </IfModule>
+# Pide a las redes de distribución (CDN) que NO recompriman ni reduzcan las fotos: así llegan tal cual se subieron.
+<IfModule mod_headers.c>
+  <FilesMatch "\.jpe?g$">
+    Header append Cache-Control "no-transform"
+  </FilesMatch>
+</IfModule>

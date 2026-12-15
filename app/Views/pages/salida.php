@@ -25,7 +25,7 @@ $tieneCuerpo = trim((string) $d['intro']) !== '' || $c['lugares'] || $c['incluye
 ?>
 <?= \App\Core\View::partial('partials/crumbs', ['items' => [['Viajes en grupo', '/viajes-en-grupo'], [(string) $d['titulo'], null]]]) ?>
 <header class="phero">
-  <?= $d['foto'] !== '' ? img($d['foto'], (string) $d['foto_alt'], ['pos' => (string) ($d['foto_pos'] ?: '50% 50%'), 'eager' => true, 'sizes' => '100vw']) : '' ?>
+  <?= $d['foto'] !== '' ? img($d['foto'], (string) $d['foto_alt'], ['pos' => (string) ($d['foto_pos'] ?: '50% 50%'), 'eager' => true, 'sizes' => '(max-width: 820px) 100vw@h300, 100vw']) : '' ?>
   <div class="blk">
     <div class="kick">Viaje en grupo<?= $cuando !== '' ? ' · ' . e($cuando) : '' ?></div>
     <h1><?= e($d['titulo']) ?></h1>

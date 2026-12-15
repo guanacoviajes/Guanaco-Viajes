@@ -15,7 +15,8 @@ final class ImageService
     public const MAX_BYTES = 12 * 1024 * 1024;
     public const MAX_SIDE_IN = 8000;          // lado máximo permitido al subir
     public const MAX_PIXELS_IN = 40_000_000;  // 40 megapíxeles
-    public const MAIN = 2560;                 // lado largo de la imagen principal (nunca se amplía una foto menor)
+    public const MAIN = 3000;                 // lado largo de la imagen principal (nunca se amplía una foto menor)
+    public const LARGE = 2000;                // versión grande: móviles y tabletas de alta densidad, pantallas de 1080p
     public const MEDIUM = 1400;               // versión intermedia: portátiles y tabletas de densidad normal
     public const SMALL = 800;                 // versión pequeña para móviles
     public const QUALITY = 90;                // a partir de 90 el color se guarda a resolución completa (4:4:4)
@@ -54,6 +55,7 @@ final class ImageService
         }
         $long = max(imagesx($main), imagesy($main));
         // las versiones menores se hacen siempre desde la principal ya tratada
+        $large = $long > self::LARGE + 50 ? self::fit($main, self::LARGE) : null;
         $medium = $long > self::MEDIUM + 50 ? self::fit($main, self::MEDIUM) : null;
         $small = self::fit($main, self::SMALL);
 
@@ -64,11 +66,15 @@ final class ImageService
         $name = bin2hex(random_bytes(12));
         $ok = self::saveJpeg($main, "$dir/$name.jpg")
             && self::saveJpeg($small, "$dir/$name-" . self::SMALL . '.jpg', self::QUALITY_SMALL)
-            && ($medium === null || self::saveJpeg($medium, "$dir/$name-" . self::MEDIUM . '.jpg'));
+            && ($medium === null || self::saveJpeg($medium, "$dir/$name-" . self::MEDIUM . '.jpg'))
+            && ($large === null || self::saveJpeg($large, "$dir/$name-" . self::LARGE . '.jpg'));
         imagedestroy($main);
         imagedestroy($small);
         if ($medium !== null) {
             imagedestroy($medium);
+        }
+        if ($large !== null) {
+            imagedestroy($large);
         }
         if (!$ok) {
             return ['path' => null, 'error' => 'No se ha podido guardar la imagen.'];
@@ -282,11 +288,11 @@ final class ImageService
         return $v <= 0 ? 0 : ($v >= 1 ? 255 : (int) round($v * 255));
     }
 
-    /** Rutas de todos los archivos (principal, intermedio y pequeño) de una imagen subida. @return list<string> */
+    /** Rutas de todos los archivos (principal y versiones menores) de una imagen subida. @return list<string> */
     public static function files(string $path): array
     {
         $out = [PUBLIC_PATH . '/' . $path];
-        foreach ([self::SMALL, self::MEDIUM] as $size) {
+        foreach ([self::SMALL, self::MEDIUM, self::LARGE] as $size) {
             $v = preg_replace('/\.jpg$/', '-' . $size . '.jpg', $path);
             if ($v !== null && $v !== $path) {
                 $out[] = PUBLIC_PATH . '/' . $v;

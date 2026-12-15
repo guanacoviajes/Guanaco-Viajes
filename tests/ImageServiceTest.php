@@ -88,10 +88,13 @@ final class ImageServiceTest extends TestCase
         $main = $this->dir . '/' . $r['path'];
         $small = preg_replace('/\.jpg$/', '-800.jpg', $main);
         $medium = preg_replace('/\.jpg$/', '-1400.jpg', $main);
+        $large = preg_replace('/\.jpg$/', '-2000.jpg', $main);
         $this->assertFileExists($main);
         $this->assertFileExists($small);
         $this->assertFileExists($medium);
-        $this->assertSame([2560, 1280], array_slice(getimagesize($main), 0, 2));
+        $this->assertFileExists($large);
+        $this->assertSame([3000, 1500], array_slice(getimagesize($main), 0, 2));
+        $this->assertSame([2000, 1000], array_slice(getimagesize($large), 0, 2));
         $this->assertSame([1400, 700], array_slice(getimagesize($medium), 0, 2));
         $this->assertSame([800, 400], array_slice(getimagesize($small), 0, 2));
         $this->assertSame('image/jpeg', getimagesize($main)['mime']);
@@ -157,17 +160,27 @@ final class ImageServiceTest extends TestCase
     public function testFilesHelperReturnsMainAndSmall(): void
     {
         $f = ImageService::files('uploads/2026/11/abc.jpg');
-        $this->assertCount(3, $f);
+        $this->assertCount(4, $f);
         $this->assertStringEndsWith('/uploads/2026/11/abc.jpg', $f[0]);
         $this->assertStringEndsWith('/uploads/2026/11/abc-800.jpg', $f[1]);
         $this->assertStringEndsWith('/uploads/2026/11/abc-1400.jpg', $f[2]);
+        $this->assertStringEndsWith('/uploads/2026/11/abc-2000.jpg', $f[3]);
     }
 
-    public function testMainKeepsHighResolutionUpTo2560(): void
+    public function testMainKeepsHighResolutionUpTo3000(): void
     {
-        $r = ImageService::store($this->file('g.jpg', $this->jpeg(2200, 1400)), false, $this->dir);
+        $r = ImageService::store($this->file('g.jpg', $this->jpeg(2800, 1400)), false, $this->dir);
         $this->assertNull($r['error']);
-        $this->assertSame([2200, 1400], array_slice(getimagesize($this->dir . '/' . $r['path']), 0, 2), 'una foto de 2200 px no se reduce a 1800');
+        $this->assertSame([2800, 1400], array_slice(getimagesize($this->dir . '/' . $r['path']), 0, 2), 'una foto de 2800 px no se reduce');
+        $r2 = ImageService::store($this->file('h.jpg', $this->jpeg(3600, 1800)), false, $this->dir);
+        $this->assertSame([3000, 1500], array_slice(getimagesize($this->dir . '/' . $r2['path']), 0, 2), 'lo que supera 3000 px se reduce a 3000');
+    }
+
+    public function testNoLargeVariantWhenPhotoIsNotBiggerThanIt(): void
+    {
+        $r = ImageService::store($this->file('l.jpg', $this->jpeg(2000, 1200)), false, $this->dir);
+        $this->assertFileDoesNotExist($this->dir . '/' . preg_replace('/\.jpg$/', '-2000.jpg', $r['path']));
+        $this->assertFileExists($this->dir . '/' . preg_replace('/\.jpg$/', '-1400.jpg', $r['path']));
     }
 
     public function testNoMediumVariantWhenPhotoIsNotBiggerThanIt(): void
