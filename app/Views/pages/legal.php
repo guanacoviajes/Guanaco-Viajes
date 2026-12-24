@@ -26,7 +26,7 @@ $html = preg_replace_callback('/<h2>/', static function () use (&$i): string { r
     </aside>
     <?php else: ?><div></div><?php endif; ?>
     <div class="doc">
-      <div class="aviso"><?= e(Settings::get('footer.agencia')) ?> NADIDU SL es la agencia titular de la licencia y la responsable de la contratación y del tratamiento de datos.</div>
+      <div class="aviso"><?= e(Settings::get('footer.agencia')) ?></div>
       <?= $html ?>
     </div>
   </div>

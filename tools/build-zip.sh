@@ -36,7 +36,7 @@ SQL
 cp database/.htaccess "$STAGE/database/"
 [ -d database/actualizaciones ] && cp -r database/actualizaciones "$STAGE/database/"
 # Documentación
-cp docs/INSTALACION.md docs/ACTUALIZACIONES.md docs/SEO-Y-BLOG.md docs/REVISION-LEGAL-NADIDU.md docs/.htaccess "$STAGE/docs/"
+cp docs/INSTALACION.md docs/ACTUALIZACIONES.md docs/SEO-Y-BLOG.md docs/REVISION-LEGAL.md docs/.htaccess "$STAGE/docs/"
 cp README.md comprobar.php "$STAGE/"
 printf "Guanaco Viajes · versión %s (UTC)\nCommit: %s\n" "$STAMP" "$(git rev-parse --short HEAD 2>/dev/null || echo desconocido)" > "$STAGE/VERSION.txt"
 # Carpetas de trabajo vacías pero protegidas

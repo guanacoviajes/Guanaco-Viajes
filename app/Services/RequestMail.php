@@ -99,7 +99,7 @@ final class RequestMail
                 . mb_strtolower(FormOptions::CANALES[$d['canal']] ?? 'correo') . '.'
             : "Gracias, $first. Hemos recibido tu mensaje y te responderemos en cuanto podamos.";
         $rows = self::summary($origen, $d, $names);
-        $legal = 'Responsable del tratamiento: NADIDU SL (registro de agencia de viajes C.IAN-118115-2). Si no has enviado tú este formulario, '
+        $legal = 'Responsable del tratamiento: Daniel Conti (Guanaco Viajes). Si no has enviado tú este formulario, '
             . 'puedes ignorar este correo.';
         $text = $intro . "\n\n" . ($rows ? "Esto es lo que nos has contado:\n\n" . self::asText($rows) . "\n" : '') . "—\nGuanaco Viajes\n\n" . $legal . "\n";
         $html = self::wrap(e($intro), $rows ? self::asHtml($rows) : '', e($legal));

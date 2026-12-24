@@ -138,7 +138,7 @@ $steps = [1 => 'Destino', 2 => 'Fechas', 3 => 'Viajeros', 4 => 'Tu idea', 5 => '
           <label class="chip<?= $canal === $v ? ' on' : '' ?>"><input type="radio" name="canal" value="<?= e($v) ?>"<?= $canal === $v ? ' checked' : '' ?>><span><?= e($l) ?></span></label>
           <?php endforeach; ?>
         </div>
-        <label class="chk" style="margin-top:26px"><input type="checkbox" name="consentimiento" value="1"<?= $cons ? ' checked' : '' ?><?= $bad('consentimiento') ?>><i></i><span>He leído y acepto la <a href="/politica-de-privacidad" target="_blank" rel="noopener">política de privacidad</a>. Responsable del tratamiento: NADIDU SL, agencia de viajes con registro C.IAN-118115-2. Mis datos se usarán para preparar mi propuesta y responderme.</span></label>
+        <label class="chk" style="margin-top:26px"><input type="checkbox" name="consentimiento" value="1"<?= $cons ? ' checked' : '' ?><?= $bad('consentimiento') ?>><i></i><span>He leído y acepto la <a href="/politica-de-privacidad" target="_blank" rel="noopener">política de privacidad</a>. Responsable del tratamiento: Daniel Conti (Guanaco Viajes). Mis datos se usarán para preparar mi propuesta y responderme.</span></label>
         <?= $err('consentimiento') ?>
       </fieldset>
 

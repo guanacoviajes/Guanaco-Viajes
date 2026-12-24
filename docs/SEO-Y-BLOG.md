@@ -46,7 +46,7 @@ El blog **no compite** con las páginas de país: las alimenta. Cada artículo e
 
 **Lo que NO se ha hecho a propósito**
 - No hay etiquetas de «preguntas frecuentes» (FAQ) ni valoraciones con estrellas: Google ya no las muestra para webs como esta, y las estrellas sin opiniones reales serían un riesgo.
-- No se ha puesto dirección postal en los datos estructurados: la dirección legal es de NADIDU SL y no de Guanaco Viajes. Si Nadidú quiere ficha de Google Business, que la gestione ella.
+- No se ha puesto dirección postal en los datos estructurados: todavía no hay una dirección legal de la agencia propia. Cuando exista, se puede añadir y crear la ficha de Google Business.
 - No hay analítica con cookies (evita el banner). Search Console te da lo importante sin cookies.
 
 ## 3. Lo que tienes que hacer tú al publicar (30 minutos, una sola vez)
@@ -110,7 +110,7 @@ Formato admitido en el editor: `## subtítulo`, `> cita`, `- lista`, `*cursiva*`
 - Cuando publiques un artículo nuevo, **vuelve a uno antiguo del mismo tema y enlázalo**. Es lo que mejor funciona y casi nadie lo hace.
 
 ### Qué no hacer
-- **No inventes ni des como seguros**: precios, horarios, requisitos de entrada, vacunas, visados, temporadas o normas. Cambian y es responsabilidad tuya (y de Nadidú). Si das un dato, di desde cuándo es y recomienda confirmarlo. En lo vivido, cuenta *tu* experiencia («cuando fuimos nosotros…»).
+- **No inventes ni des como seguros**: precios, horarios, requisitos de entrada, vacunas, visados, temporadas o normas. Cambian y es responsabilidad tuya. Si das un dato, di desde cuándo es y recomienda confirmarlo. En lo vivido, cuenta *tu* experiencia («cuando fuimos nosotros…»).
 - **No copies** de otras webs ni de ChatGPT: Google lo detecta y penaliza el contenido repetido. Si usas ayuda para redactar, reescribe con tu voz y tus datos.
 - **No repitas la misma frase clave** a la fuerza. Si suena forzada al leerla en voz alta, quítala.
 - **No pongas fotos de otros** sin permiso.

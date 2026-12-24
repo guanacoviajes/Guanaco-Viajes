@@ -36,7 +36,7 @@ final class PagesAdminController extends CrudController
         return [
             ['name' => 'titulo', 'label' => 'Título de la página', 'required' => true, 'max' => 200],
             ['name' => 'cuerpo', 'label' => 'Texto', 'type' => 'tall', 'required' => true, 'max' => 120000,
-                'help' => $legal ? 'Texto basado en el de NADIDU SL. Debe revisarlo Nadidú antes de publicar.' : ''],
+                'help' => $legal ? 'Texto base provisional: aún no incluye los datos de tu agencia (registro, CIF, domicilio). Debe revisarlo tu asesor antes de promocionar la web.' : ''],
             ['name' => 'seo_title', 'label' => 'Título para buscadores (opcional)', 'max' => 160],
             ['name' => 'seo_desc', 'label' => 'Descripción para buscadores (opcional)', 'type' => 'textarea', 'max' => 255],
         ];
@@ -56,7 +56,7 @@ final class PagesAdminController extends CrudController
         $this->csrf($r, '/admin/paginas');
         $val = ($r->post('revisado') === '1') ? '1' : '0';
         Database::run('INSERT INTO settings (clave, valor) VALUES (?, ?) ON DUPLICATE KEY UPDATE valor = VALUES(valor)', ['legal.revisado', $val]);
-        $this->flash('ok', $val === '1' ? 'Marcado: los textos legales están revisados por Nadidú.' : 'Marcado: los textos legales aún no están revisados.');
+        $this->flash('ok', $val === '1' ? 'Marcado: los textos legales están revisados.' : 'Marcado: los textos legales aún no están revisados.');
         $this->redirect('/admin/paginas');
     }
 }

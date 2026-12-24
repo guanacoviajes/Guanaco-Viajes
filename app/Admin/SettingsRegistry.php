@@ -126,7 +126,7 @@ final class SettingsRegistry
             ]],
             'pie' => ['title' => 'Pie de página', 'intro' => '', 'items' => [
                 'footer.lema'    => $t('Lema', 'Viaja con curiosidad. Muévete con libertad. Vuelve con historias.'),
-                'footer.agencia' => $a('Línea sobre la agencia (obligatoria)', 'Guanaco Viajes es la marca comercial de Daniel Conti, agente de viajes colaborador de NADIDU SL (agencia de viajes · registro C.IAN-118115-2).', 'Indica que eres agente colaborador de Nadidú. Cámbiala solo si Nadidú te lo indica.', true),
+                'footer.agencia' => $a('Línea sobre la agencia (obligatoria)', 'Guanaco Viajes es la marca comercial de Daniel Conti.', 'Quién está detrás de la web. Cuando tengas el registro oficial de tu agencia (y la razón social), añádelo aquí y en las páginas legales.', true),
             ]],
         ];
     }

@@ -118,7 +118,7 @@ final class PagesController
         $p = Pages::find($slug) ?? Http::notFound();
         echo View::render('pages/legal', ['pagina' => $p], [
             'title'       => $p['titulo'] . ' · Guanaco Viajes',
-            'description' => $p['seo_desc'] ?: ('Consulta el texto de ' . mb_strtolower($p['titulo']) . ' de Guanaco Viajes, marca comercial de Daniel Conti, agente de viajes colaborador de NADIDU SL.'),
+            'description' => $p['seo_desc'] ?: ('Consulta el texto de ' . mb_strtolower($p['titulo']) . ' de Guanaco Viajes, marca comercial de Daniel Conti.'),
             'franja'      => false,
         ]);
     }

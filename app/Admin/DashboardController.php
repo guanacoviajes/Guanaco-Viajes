@@ -15,7 +15,7 @@ final class DashboardController extends AdminController
         $recent = Requests::search([], 1, 8)['rows'];
         $todo = [];
         if (Settings::get('legal.revisado') !== '1') {
-            $todo[] = ['Los textos legales aún no están marcados como revisados por Nadidú. No publiques la web hasta que lo estén.', '/admin/paginas'];
+            $todo[] = ['Los textos legales aún no están marcados como revisados. Revísalos con tu asesor y añade los datos de tu agencia (registro, CIF, domicilio) antes de promocionar la web.', '/admin/paginas'];
         }
         if (Settings::get('home.quien.foto') === '') {
             $todo[] = ['Falta tu foto para «Quién está detrás» y «Quiénes somos».', '/admin/ajustes#foto'];

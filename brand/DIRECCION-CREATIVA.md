@@ -77,6 +77,6 @@ Todas pasan con texto de menú carbón (peor zona: 6,2:1, 5,2:1 y 7,8:1). Descar
 ## Pendientes conocidos
 
 - Destino de la foto de las dunas.
-- Número de calle del domicilio de NADIDU SL y datos del Registro Mercantil, para el aviso legal.
-- Quién es el responsable del tratamiento de datos (Nadidú o ambos) y cómo se presenta Guanaco Viajes (marca o agente colaborador).
+- Datos de la agencia propia (registro de Turismo de Madrid, CIF, domicilio), para el aviso legal.
+- Cuando exista la agencia propia: pasar a ella la titularidad y la responsabilidad del tratamiento de datos.
 - Viajes en grupo: sección lista para publicarlos, sin salidas definidas todavía.

@@ -44,17 +44,17 @@ Página con explicación de cómo funcionan y tres huecos «Próximamente» (tra
 ## Elementos globales
 
 - **Burbuja flotante de contacto** (abajo a la derecha), solo WhatsApp (con mensaje inicial ya escrito) o correo. En todas las páginas públicas salvo /presupuesto. **Sin agente de IA** (descartado).
-- **Pie de página:** logo completo, columnas Destinos / Guanaco / Legal, contacto (`+34 600538885`, `hola@guanacoviajes.es`), redes sociales y la identificación de Nadidú (agente de viajes colaborador, licencia C.IAN-118115-2).
+- **Pie de página:** logo completo, columnas Destinos / Guanaco / Legal, contacto (`+34 600538885`, `hola@guanacoviajes.es`), redes sociales y la identificación de quién está detrás de la web («marca comercial de Daniel Conti»; el registro de agencia se añadirá cuando exista).
 - **Redes sociales:** Instagram, Facebook y X, **editables desde el panel**; cada icono solo aparece cuando tiene URL. TikTok se añade el día que exista.
-- **Nadidú** solo se menciona en el pie de página y en las páginas legales (y, por obligación legal de información al recoger datos, en el último paso del formulario). No aparece en «Quiénes somos».
+- La identificación del titular solo aparece en el pie de página y en las páginas legales (y, por obligación legal de información al recoger datos, en el último paso del formulario). No aparece en «Quiénes somos».
 
 ## Textos legales
 
-Se basan en los de NADIDU SL (aviso legal, política de privacidad, política de compra y condiciones generales), quitando lo que solo aplica a su plataforma de agentes (áreas privadas, suscripciones, comisiones) y añadiendo que Guanaco Viajes es la marca comercial de Daniel Conti, agente de viajes colaborador de NADIDU SL. Nadidú es responsable del tratamiento. Deben ser revisados y aprobados por Nadidú antes de publicar.
+Son una base provisional (aviso legal, política de privacidad, condiciones generales y cookies) con Daniel Conti como titular y responsable del tratamiento. Deben ser revisados por un asesor y completarse con los datos de la agencia (registro, CIF, domicilio) cuando existan.
 
 ## Pendientes
 
 - Quién figura como titular del sitio web guanacoviajes.es en el aviso legal.
-- Número de calle y datos del Registro Mercantil de NADIDU SL.
+- Datos de la agencia propia (registro de Turismo de Madrid, CIF, domicilio).
 - Destino de la foto de las dunas.
 - Redacción de «Cómo funciona», explicaciones de tipos de viaje, los 10 resúmenes de país y «Quiénes somos» (Fase 5, borradores para corregir).

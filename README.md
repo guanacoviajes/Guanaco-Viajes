@@ -32,7 +32,7 @@ No incluye contraseñas, claves, archivos temporales, pruebas ni dependencias de
 - `docs/INSTALACION.md` · instalación y problemas habituales.
 - `docs/ACTUALIZACIONES.md` · cómo actualizar la web paso a paso en hPanel: copias, SQL, archivos, comprobación y vuelta atrás.
 - `docs/SEO-Y-BLOG.md` · qué SEO lleva la web y cómo escribir artículos que la apoyen.
-- `docs/REVISION-LEGAL-NADIDU.md` · textos legales que debe revisar Nadidú antes de publicar.
+- `docs/REVISION-LEGAL.md` · textos legales provisionales y datos de la agencia que faltan por añadir.
 
 ## Para quien desarrolle
 

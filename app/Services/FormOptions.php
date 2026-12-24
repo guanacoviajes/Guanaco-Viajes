@@ -46,13 +46,13 @@ final class FormOptions
     /** Texto exacto de consentimiento que se muestra y se guarda con cada solicitud. */
     public static function consentimiento(): string
     {
-        return 'He leído y acepto la política de privacidad. Responsable del tratamiento: NADIDU SL, agencia de viajes '
-            . 'con registro C.IAN-118115-2. Mis datos se usarán para preparar mi propuesta y responderme.';
+        return 'He leído y acepto la política de privacidad. Responsable del tratamiento: Daniel Conti (Guanaco Viajes). '
+            . 'Mis datos se usarán para preparar mi propuesta y responderme.';
     }
 
     public static function consentimientoContacto(): string
     {
-        return 'He leído y acepto la política de privacidad. Responsable del tratamiento: NADIDU SL, agencia de viajes '
-            . 'con registro C.IAN-118115-2. Mis datos se usarán para responder a mi mensaje.';
+        return 'He leído y acepto la política de privacidad. Responsable del tratamiento: Daniel Conti (Guanaco Viajes). '
+            . 'Mis datos se usarán para responder a mi mensaje.';
     }
 }

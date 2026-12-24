@@ -15,7 +15,7 @@ INSERT INTO settings (clave, valor) VALUES
 ('social.facebook',        ''),
 ('social.x',               ''),
 ('footer.lema',            'Viaja con curiosidad. Muévete con libertad. Vuelve con historias.'),
-('footer.agencia',         'Guanaco Viajes es la marca comercial de Daniel Conti, agente de viajes colaborador de NADIDU SL (agencia de viajes · registro C.IAN-118115-2).'),
+('footer.agencia',         'Guanaco Viajes es la marca comercial de Daniel Conti.'),
 ('seo.home.title',         'Viajes a medida y en grupo · Guanaco Viajes'),
 ('seo.home.description',   'Diseñamos viajes a medida y en grupo por Sudamérica, Europa, Asia y África. Cuéntanos tu idea y la convertimos en un viaje pensado para ti.'),
 ('home.tipos.kicker',      'Tipos de viaje'),
@@ -75,8 +75,8 @@ INSERT INTO interests (nombre, orden) VALUES
 ('Playas', 5), ('Montaña', 6), ('Descanso', 7), ('Fuera de lo habitual', 8);
 
 -- Páginas de texto: Quiénes somos y textos legales
--- Los textos legales parten de los de NADIDU SL (aviso legal, política de privacidad y política de compra)
--- sin las secciones propias de su plataforma de agentes. Deben ser revisados por Nadidú antes de publicar.
+-- Los textos legales son una base provisional con Daniel Conti como titular (sin datos de agencia todavía).
+-- Deben ser revisados por un asesor antes de promocionar la web (ver docs/REVISION-LEGAL.md).
 INSERT INTO pages (slug, titulo, cuerpo) VALUES
 ('quienes-somos', 'Quiénes somos', '## El guanaco
 
@@ -105,41 +105,27 @@ Por eso diseñamos viajes a medida, y también creamos viajes en grupo para quie
 
 En cumplimiento de lo establecido en el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa a los usuarios de los datos identificativos del titular de este sitio web:
 
-Denominación social: NADIDU SL
+Titular: Daniel Conti
 
-Nombre comercial: NADIDÚ
+Nombre comercial: Guanaco Viajes
 
-CIF: B22644447
+Correo electrónico: hola@guanacoviajes.es
 
-Número de registro de agencia de viajes: C.IAN-118115-2
-
-Domicilio social: Calle Sierra de Luna, 11202 Algeciras, Cádiz, España.
-
-Correo electrónico: info@nadidu.es
-
-Teléfono de contacto: +34 650 68 07 95
-
-En adelante, NADIDU SL será denominada «NADIDÚ» o «el titular».
+En adelante, el titular será denominado «Guanaco Viajes».
 
 ## Objeto y ámbito de aplicación
 
-El presente Aviso Legal regula el acceso, navegación y utilización del sitio web de NADIDÚ, así como las responsabilidades derivadas del uso de sus contenidos, funcionalidades y servicios digitales.
+El presente Aviso Legal regula el acceso, navegación y utilización del sitio web de Guanaco Viajes, así como las responsabilidades derivadas del uso de sus contenidos, funcionalidades y servicios digitales.
 
-NADIDÚ desarrolla actividades relacionadas con el sector turístico, la intermediación y comercialización de servicios de viajes, así como la gestión de una plataforma digital destinada a agentes comerciales y profesionales vinculados al sector turístico.
+Guanaco Viajes desarrolla actividades relacionadas con el sector turístico, la intermediación y comercialización de servicios de viajes, y el diseño y la organización de viajes a medida y en grupo.
 
-A través de su sitio web, NADIDÚ podrá ofrecer, entre otros, los siguientes servicios:
+A través de su sitio web, Guanaco Viajes podrá ofrecer, entre otros, los siguientes servicios:
 
 Información sobre servicios turísticos, viajes y productos relacionados.
 
 Información y solicitudes de contratación de servicios.
 
-Registro y acceso a áreas privadas para agentes comerciales.
-
-Herramientas de gestión de expedientes, proveedores y liquidaciones.
-
 Formación, recursos y documentación profesional.
-
-Servicios de suscripción y acceso a funcionalidades digitales.
 
 Canales de comunicación, atención al cliente y soporte.
 
@@ -165,11 +151,9 @@ Reproducir, distribuir o explotar comercialmente contenidos sin la autorización
 
 Realizar actuaciones que puedan comprometer la seguridad, disponibilidad o integridad de la plataforma.
 
-NADIDÚ se reserva el derecho de restringir o suspender el acceso a aquellos usuarios que incumplan las presentes condiciones, respetando en todo caso la normativa aplicable y los derechos contractuales de los interesados.
+Guanaco Viajes se reserva el derecho de restringir o suspender el acceso a aquellos usuarios que incumplan las presentes condiciones, respetando en todo caso la normativa aplicable y los derechos contractuales de los interesados.
 
 ## Servicios turísticos y contratación
-
-NADIDÚ desarrolla su actividad como agencia de viajes registrada con el número C.IAN-118115-2.
 
 La información publicada sobre destinos, viajes, servicios turísticos, precios, disponibilidad, condiciones y características de los productos tiene carácter informativo, salvo que se indique expresamente su naturaleza contractual.
 
@@ -183,7 +167,7 @@ Las condiciones específicas de cada servicio prevalecerán sobre las disposicio
 
 Todos los contenidos del sitio web, incluyendo, entre otros, textos, imágenes, fotografías, logotipos, marcas, diseños, elementos gráficos, vídeos, documentos, software, código fuente, estructura y demás elementos, están protegidos por la legislación española y europea en materia de propiedad intelectual e industrial.
 
-Los derechos sobre dichos elementos pertenecen a NADIDÚ o a sus respectivos titulares, cuando se utilicen bajo licencia, autorización o cualquier otro título legítimo.
+Los derechos sobre dichos elementos pertenecen a Guanaco Viajes o a sus respectivos titulares, cuando se utilicen bajo licencia, autorización o cualquier otro título legítimo.
 
 Queda prohibida su reproducción, transformación, distribución, comunicación pública o explotación comercial sin la autorización previa del titular de los derechos, salvo en los supuestos legalmente permitidos.
 
@@ -191,11 +175,11 @@ El acceso al sitio web no implica la cesión ni transmisión de derechos de prop
 
 ## Responsabilidad del titular
 
-NADIDÚ adoptará las medidas técnicas y organizativas razonables para garantizar el correcto funcionamiento, la disponibilidad y la seguridad del sitio web.
+Guanaco Viajes adoptará las medidas técnicas y organizativas razonables para garantizar el correcto funcionamiento, la disponibilidad y la seguridad del sitio web.
 
 No obstante, no puede garantizar la ausencia absoluta de interrupciones, errores técnicos, incidencias de conectividad o situaciones ajenas a su control.
 
-NADIDÚ no será responsable de los daños derivados de actuaciones imputables exclusivamente al usuario, del uso indebido de la plataforma o de circunstancias de fuerza mayor, sin perjuicio de las responsabilidades que legalmente le correspondan.
+Guanaco Viajes no será responsable de los daños derivados de actuaciones imputables exclusivamente al usuario, del uso indebido de la plataforma o de circunstancias de fuerza mayor, sin perjuicio de las responsabilidades que legalmente le correspondan.
 
 Asimismo, la información publicada podrá ser modificada o actualizada para reflejar cambios en los servicios, condiciones comerciales o normativa aplicable.
 
@@ -207,25 +191,25 @@ El sitio web podrá incluir enlaces a páginas externas pertenecientes a proveed
 
 Estos enlaces se facilitan con fines informativos, operativos o comerciales.
 
-NADIDÚ no controla necesariamente los contenidos, políticas de privacidad, condiciones de uso o medidas de seguridad de dichas páginas.
+Guanaco Viajes no controla necesariamente los contenidos, políticas de privacidad, condiciones de uso o medidas de seguridad de dichas páginas.
 
 La inclusión de un enlace no implica, por sí misma, la existencia de una relación de patrocinio, aprobación o responsabilidad sobre los contenidos del sitio enlazado.
 
-Todo ello se entiende sin perjuicio de las obligaciones y responsabilidades que puedan corresponder legalmente a NADIDÚ.
+Todo ello se entiende sin perjuicio de las obligaciones y responsabilidades que puedan corresponder legalmente a Guanaco Viajes.
 
 ## Protección de datos personales
 
-NADIDÚ se compromete a tratar los datos personales de los usuarios conforme a la normativa vigente en materia de protección de datos y, especialmente, a las siguientes disposiciones:
+Guanaco Viajes se compromete a tratar los datos personales de los usuarios conforme a la normativa vigente en materia de protección de datos y, especialmente, a las siguientes disposiciones:
 
 Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, General de Protección de Datos (RGPD).
 
 Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).
 
-Los datos personales facilitados mediante formularios, registros, solicitudes de información, procesos de contratación o utilización de áreas privadas serán tratados conforme a las finalidades, bases jurídicas y condiciones detalladas en la correspondiente Política de Privacidad.
+Los datos personales facilitados mediante formularios, registros, solicitudes de información, procesos de contratación serán tratados conforme a las finalidades, bases jurídicas y condiciones detalladas en la correspondiente Política de Privacidad.
 
 Los usuarios podrán ejercer los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad, cuando procedan, mediante solicitud dirigida a:
 
-info@nadidu.es
+hola@guanacoviajes.es
 
 También podrán presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD), a través de su sitio web oficial: www.aepd.es.
 
@@ -241,17 +225,17 @@ El usuario podrá consultar información detallada sobre las cookies utilizadas,
 
 ## Comunicaciones electrónicas
 
-NADIDÚ podrá establecer comunicaciones electrónicas con los usuarios para gestionar solicitudes, contrataciones, incidencias, servicios profesionales y otras actuaciones relacionadas con la relación existente.
+Guanaco Viajes podrá establecer comunicaciones electrónicas con los usuarios para gestionar solicitudes, contrataciones, incidencias, servicios profesionales y otras actuaciones relacionadas con la relación existente.
 
 El envío de comunicaciones comerciales por medios electrónicos se realizará conforme a lo establecido en la LSSI-CE y demás normativa aplicable.
 
 Cuando resulte necesario, se solicitará previamente el consentimiento del destinatario.
 
-Los usuarios podrán oponerse o solicitar la baja de las comunicaciones comerciales mediante los mecanismos facilitados en cada comunicación o a través de info@nadidu.es.
+Los usuarios podrán oponerse o solicitar la baja de las comunicaciones comerciales mediante los mecanismos facilitados en cada comunicación o a través de hola@guanacoviajes.es.
 
 ## Modificaciones del Aviso Legal
 
-NADIDÚ se reserva el derecho de modificar, actualizar o adaptar el presente Aviso Legal cuando resulte necesario para reflejar cambios legislativos, técnicos, organizativos o relacionados con los servicios ofrecidos.
+Guanaco Viajes se reserva el derecho de modificar, actualizar o adaptar el presente Aviso Legal cuando resulte necesario para reflejar cambios legislativos, técnicos, organizativos o relacionados con los servicios ofrecidos.
 
 Las modificaciones serán publicadas en el sitio web y resultarán aplicables desde su publicación, salvo que se establezca expresamente otra fecha o que la normativa exija un procedimiento adicional.
 
@@ -269,42 +253,28 @@ Cuando el usuario tenga la condición de consumidor, se respetarán en todo caso
 
 Para cualquier consulta, comunicación o incidencia relacionada con el presente Aviso Legal o con el funcionamiento del sitio web, los usuarios podrán dirigirse a:
 
-NADIDU SL — NADIDÚ
+Daniel Conti — Guanaco Viajes
 
-Calle Sierra de Luna, 11202 Algeciras, Cádiz, España.
+Correo electrónico: hola@guanacoviajes.es
 
-Correo electrónico: info@nadidu.es
-
-Teléfono: +34 650 68 07 95
-
-Registro de agencia de viajes: C.IAN-118115-2
-
-*© 2026 NADIDÚ — NADIDU SL. Todos los derechos reservados.'),
+*© 2026 Guanaco Viajes. Todos los derechos reservados.'),
 ('politica-de-privacidad', 'Política de privacidad', '## Responsable del tratamiento
 
 En cumplimiento de lo establecido en el Reglamento (UE) 2016/679, General de Protección de Datos (RGPD), y en la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD), se informa a los usuarios sobre el tratamiento de sus datos personales.
 
 Los datos identificativos del responsable son:
 
-Responsable: NADIDU SL
+Responsable: Daniel Conti
 
-Nombre comercial: NADIDÚ
+Nombre comercial: Guanaco Viajes
 
-CIF: B22644447
+Correo electrónico: hola@guanacoviajes.es
 
-Domicilio social: Calle Sierra de Luna, 11202 Algeciras, Cádiz, España.
-
-Correo electrónico: info@nadidu.es
-
-Teléfono: +34 650 68 07 95
-
-Registro de agencia de viajes: C.IAN-118115-2
-
-NADIDÚ se compromete a garantizar la privacidad y protección de los datos personales tratados mediante su sitio web, plataforma de gestión y servicios asociados.
+Guanaco Viajes se compromete a garantizar la privacidad y protección de los datos personales tratados mediante su sitio web y servicios asociados.
 
 ## Ámbito de aplicación
 
-La presente Política de Privacidad se aplica al tratamiento de datos personales realizado a través del sitio web de NADIDÚ y de las funcionalidades vinculadas a su actividad.
+La presente Política de Privacidad se aplica al tratamiento de datos personales realizado a través del sitio web de Guanaco Viajes y de las funcionalidades vinculadas a su actividad.
 
 Comprende, entre otros, los datos de:
 
@@ -314,21 +284,17 @@ Personas que solicitan información o presupuestos.
 
 Clientes y viajeros que contratan servicios turísticos.
 
-Agentes comerciales registrados en la plataforma.
-
 Profesionales que solicitan incorporarse a la red de agentes.
-
-Usuarios de las áreas privadas, cursos y herramientas de gestión.
 
 Personas que contactan mediante formularios, correo electrónico, teléfono u otros canales habilitados.
 
-Esta política también resulta aplicable a los datos incorporados a expedientes, reservas y demás procesos de gestión, en aquellos tratamientos en los que NADIDÚ actúe como responsable.
+Esta política también resulta aplicable a los datos incorporados a expedientes, reservas y demás procesos de gestión, en aquellos tratamientos en los que Guanaco Viajes actúe como responsable.
 
 Cuando intervengan otras entidades como responsables independientes o encargadas del tratamiento, se aplicarán las condiciones correspondientes a cada relación.
 
 ## Datos personales que podemos tratar
 
-En función del servicio utilizado y de la relación mantenida con NADIDÚ, podrán tratarse las siguientes categorías de datos:
+En función del servicio utilizado y de la relación mantenida con Guanaco Viajes, podrán tratarse las siguientes categorías de datos:
 
 Datos identificativos y de contacto
 
@@ -340,15 +306,13 @@ Información sobre actividad profesional, condición de autónomo o profesional,
 
 Datos de registro y acceso
 
-Nombre de usuario, credenciales protegidas, identificadores de cuenta, fecha de registro, permisos de acceso y actividad necesaria para el funcionamiento y seguridad de la plataforma.
-
 Datos de contratación y viajes
 
 Información de reservas, destinos, fechas, localizadores, servicios contratados, datos de viajeros y acompañantes, documentación necesaria para las gestiones turísticas y comunicaciones relacionadas con los expedientes.
 
 Datos económicos y de facturación
 
-Información de pagos, suscripciones, facturas, comisiones, liquidaciones, importes y, cuando proceda, datos bancarios necesarios para gestionar las operaciones.
+Información de pagos, facturas, importes y, cuando proceda, datos bancarios necesarios para gestionar las operaciones.
 
 Datos de formación y actividad profesional
 
@@ -362,11 +326,11 @@ Datos de comunicaciones
 
 Consultas, solicitudes, incidencias, mensajes y documentación intercambiada mediante los canales de atención habilitados.
 
-NADIDÚ aplicará el principio de minimización de datos, limitando su recogida a aquellos que resulten adecuados, pertinentes y necesarios para cada finalidad.
+Guanaco Viajes aplicará el principio de minimización de datos, limitando su recogida a aquellos que resulten adecuados, pertinentes y necesarios para cada finalidad.
 
 ## Finalidades del tratamiento
 
-NADIDÚ podrá tratar los datos personales para las siguientes finalidades:
+Guanaco Viajes podrá tratar los datos personales para las siguientes finalidades:
 
 4.1. Atención de consultas y solicitudes
 
@@ -418,7 +382,7 @@ El tratamiento de los datos personales se realizará sobre alguna de las siguien
 
 Ejecución de un contrato o medidas precontractuales (artículo 6.1.b del RGPD).
 
-Aplicable a la gestión de servicios turísticos, contratación, suscripciones, cuentas profesionales y demás actuaciones necesarias para prestar los servicios solicitados por el interesado.
+Aplicable a la gestión de servicios turísticos, contratación y demás actuaciones necesarias para prestar los servicios solicitados por el interesado.
 
 Cumplimiento de obligaciones legales (artículo 6.1.c del RGPD).
 
@@ -450,9 +414,9 @@ Para gestionar determinados servicios turísticos podrá resultar necesario trat
 
 Cuando un usuario o agente facilite datos personales de terceros, deberá contar con una base jurídica adecuada para dicha comunicación y cumplir las obligaciones de información que le correspondan.
 
-NADIDÚ tratará estos datos únicamente para las finalidades legítimas relacionadas con la gestión de los servicios y conforme a la normativa aplicable.
+Guanaco Viajes tratará estos datos únicamente para las finalidades legítimas relacionadas con la gestión de los servicios y conforme a la normativa aplicable.
 
-Cuando los datos no se obtengan directamente del interesado, NADIDÚ cumplirá las obligaciones de información previstas en el artículo 14 del RGPD, salvo que resulte aplicable alguna excepción legal.
+Cuando los datos no se obtengan directamente del interesado, Guanaco Viajes cumplirá las obligaciones de información previstas en el artículo 14 del RGPD, salvo que resulte aplicable alguna excepción legal.
 
 ## Destinatarios de los datos personales
 
@@ -468,13 +432,11 @@ Administraciones públicas y autoridades competentes cuando exista obligación l
 
 Asesorías fiscales, contables y jurídicas, cuando corresponda.
 
-Agentes comerciales y personal autorizado, dentro de sus funciones y permisos.
-
 Otros destinatarios necesarios para la ejecución de los servicios solicitados.
 
 Asimismo, determinados proveedores tecnológicos podrán acceder a datos personales en calidad de encargados del tratamiento, incluyendo servicios de alojamiento web, mantenimiento, correo electrónico, plataformas de gestión y soporte informático.
 
-En estos casos, NADIDÚ formalizará los acuerdos exigidos por el artículo 28 del RGPD cuando correspondan.
+En estos casos, Guanaco Viajes formalizará los acuerdos exigidos por el artículo 28 del RGPD cuando correspondan.
 
 No se venderán datos personales a terceros.
 
@@ -488,7 +450,7 @@ Cuando proceda, se aplicarán decisiones de adecuación, garantías apropiadas u
 
 La utilización de proveedores tecnológicos establecidos fuera del Espacio Económico Europeo también estará sujeta a los requisitos aplicables a las transferencias internacionales.
 
-Los interesados podrán solicitar información sobre las transferencias que les afecten y las garantías correspondientes mediante el correo info@nadidu.es.
+Los interesados podrán solicitar información sobre las transferencias que les afecten y las garantías correspondientes mediante el correo hola@guanacoviajes.es.
 
 ## Plazos de conservación
 
@@ -500,9 +462,7 @@ Consultas y solicitudes: durante el tiempo necesario para atenderlas y, posterio
 
 Clientes y expedientes turísticos: mientras se mantenga la relación contractual y durante los plazos legales de conservación o prescripción que correspondan.
 
-Agentes comerciales: mientras permanezca activa la relación profesional y, una vez finalizada, durante los plazos legalmente exigibles.
-
-Suscripciones, facturas y liquidaciones: durante los periodos establecidos por la normativa fiscal, contable y mercantil aplicable.
+Facturas: durante los periodos establecidos por la normativa fiscal, contable y mercantil aplicable.
 
 Formación: mientras sea necesario para gestionar y acreditar la formación, de acuerdo con la finalidad y las obligaciones correspondientes.
 
@@ -536,15 +496,13 @@ Derechos frente a decisiones automatizadas: no ser objeto, en los supuestos lega
 
 Para ejercer estos derechos, el interesado podrá enviar una solicitud a:
 
-info@nadidu.es
-
-También podrá remitirla por escrito al domicilio social de NADIDÚ.
+hola@guanacoviajes.es
 
 La solicitud deberá permitir identificar al interesado y concretar el derecho que desea ejercer.
 
 Cuando existan dudas razonables sobre su identidad, podrá solicitarse información adicional proporcionada para verificarla.
 
-NADIDÚ responderá dentro de los plazos establecidos por la normativa aplicable.
+Guanaco Viajes responderá dentro de los plazos establecidos por la normativa aplicable.
 
 ## Reclamaciones ante la autoridad de control
 
@@ -554,11 +512,11 @@ Agencia Española de Protección de Datos (AEPD)
 
 Sitio web: https://www.aepd.es
 
-Sin perjuicio de este derecho, el interesado podrá contactar previamente con NADIDÚ mediante info@nadidu.es para plantear cualquier cuestión relacionada con el tratamiento de sus datos.
+Sin perjuicio de este derecho, el interesado podrá contactar previamente con Guanaco Viajes mediante hola@guanacoviajes.es para plantear cualquier cuestión relacionada con el tratamiento de sus datos.
 
 ## Seguridad de la información
 
-NADIDÚ adoptará medidas técnicas y organizativas apropiadas al riesgo para proteger los datos personales frente a accesos no autorizados, pérdidas, alteraciones, destrucción o divulgaciones indebidas.
+Guanaco Viajes adoptará medidas técnicas y organizativas apropiadas al riesgo para proteger los datos personales frente a accesos no autorizados, pérdidas, alteraciones, destrucción o divulgaciones indebidas.
 
 Estas medidas podrán incluir:
 
@@ -582,7 +540,7 @@ Las medidas se revisarán y adaptarán conforme a la evolución de los riesgos y
 
 Los servicios profesionales y las funcionalidades de registro de agentes están dirigidos a personas con capacidad legal para establecer la relación correspondiente.
 
-En el ámbito turístico, NADIDÚ podrá tratar datos personales de menores cuando resulte necesario para gestionar reservas, viajes o servicios contratados por sus representantes legales o por personas debidamente autorizadas.
+En el ámbito turístico, Guanaco Viajes podrá tratar datos personales de menores cuando resulte necesario para gestionar reservas, viajes o servicios contratados por sus representantes legales o por personas debidamente autorizadas.
 
 El tratamiento se realizará conforme a la normativa aplicable, utilizando únicamente los datos necesarios y las garantías adecuadas.
 
@@ -590,9 +548,9 @@ Cuando un tratamiento requiera consentimiento, se respetarán las reglas legales
 
 ## Comunicaciones comerciales
 
-NADIDÚ podrá remitir comunicaciones relacionadas con sus servicios turísticos, actividades, novedades profesionales y ofertas comerciales cuando exista una base jurídica que lo permita.
+Guanaco Viajes podrá remitir comunicaciones relacionadas con sus servicios turísticos, actividades, novedades profesionales y ofertas comerciales cuando exista una base jurídica que lo permita.
 
-El destinatario podrá solicitar en cualquier momento dejar de recibir comunicaciones comerciales mediante los mecanismos de baja disponibles o escribiendo a info@nadidu.es.
+El destinatario podrá solicitar en cualquier momento dejar de recibir comunicaciones comerciales mediante los mecanismos de baja disponibles o escribiendo a hola@guanacoviajes.es.
 
 La oposición a comunicaciones comerciales no impedirá el envío de comunicaciones estrictamente necesarias para la ejecución de contratos, la gestión de cuentas o el cumplimiento de obligaciones legales.
 
@@ -606,15 +564,15 @@ Los usuarios podrán consultar información sobre las cookies utilizadas, sus fi
 
 ## Decisiones automatizadas y elaboración de perfiles
 
-Las herramientas de NADIDÚ podrán realizar operaciones automatizadas de carácter administrativo u operativo, como el cálculo de importes, seguimiento de suscripciones, asignación de estados o generación de liquidaciones.
+Las herramientas de Guanaco Viajes podrán realizar operaciones automatizadas de carácter administrativo u operativo, como el cálculo de importes o la asignación de estados.
 
 Estas operaciones no implican necesariamente la adopción de decisiones individuales automatizadas en el sentido del artículo 22 del RGPD.
 
-Si NADIDÚ incorporase tratamientos automatizados que produjeran efectos jurídicos o afectaran significativamente a los interesados, proporcionaría la información exigida legalmente y aplicaría las garantías correspondientes.
+Si Guanaco Viajes incorporase tratamientos automatizados que produjeran efectos jurídicos o afectaran significativamente a los interesados, proporcionaría la información exigida legalmente y aplicaría las garantías correspondientes.
 
 ## Actualización de la Política de Privacidad
 
-NADIDÚ podrá modificar esta Política de Privacidad para adaptarla a cambios normativos, técnicos, organizativos o relacionados con los servicios prestados.
+Guanaco Viajes podrá modificar esta Política de Privacidad para adaptarla a cambios normativos, técnicos, organizativos o relacionados con los servicios prestados.
 
 La versión actualizada se publicará en el sitio web indicando su fecha de revisión.
 
@@ -624,42 +582,28 @@ Cuando los cambios afecten de manera sustancial al tratamiento de datos personal
 
 Para cualquier consulta sobre privacidad, protección de datos personales o ejercicio de derechos, los interesados podrán contactar con:
 
-NADIDU SL — NADIDÚ
+Daniel Conti — Guanaco Viajes
 
-CIF: B22644447
+Correo electrónico: hola@guanacoviajes.es
 
-Calle Sierra de Luna, 11202 Algeciras, Cádiz, España.
-
-Correo electrónico: info@nadidu.es
-
-Teléfono: +34 650 68 07 95
-
-© 2026 NADIDÚ — NADIDU SL. Todos los derechos reservados.'),
+© 2026 Guanaco Viajes — Daniel Conti. Todos los derechos reservados.'),
 ('condiciones-generales', 'Condiciones generales de contratación', '## Identificación del titular
 
-Las presentes Condiciones Generales de Contratación regulan las compras, reservas y contrataciones realizadas a través del sitio web de NADIDÚ, así como la contratación de servicios digitales y suscripciones profesionales cuando estén disponibles.
+Las presentes Condiciones Generales de Contratación regulan las compras, reservas y contrataciones realizadas a través del sitio web de Guanaco Viajes.
 
 Datos del titular:
 
-Denominación social: NADIDU SL
+Titular: Daniel Conti
 
-Nombre comercial: NADIDÚ
+Nombre comercial: Guanaco Viajes
 
-CIF: B22644447
+Correo electrónico: hola@guanacoviajes.es
 
-Registro de agencia de viajes: C.IAN-118115-2
-
-Domicilio social: Calle Sierra de Luna, 11202 Algeciras, Cádiz, España.
-
-Correo electrónico: info@nadidu.es
-
-Teléfono: +34 650 68 07 95
-
-En adelante, la entidad será denominada «NADIDÚ».
+En adelante, el titular será denominado «Guanaco Viajes».
 
 ## Objeto de las condiciones
 
-Las presentes condiciones regulan las relaciones contractuales establecidas entre NADIDÚ y los usuarios que contraten productos o servicios a través de sus canales digitales.
+Las presentes condiciones regulan las relaciones contractuales establecidas entre Guanaco Viajes y los usuarios que contraten productos o servicios a través de sus canales digitales.
 
 Entre los servicios que pueden ofrecerse se encuentran:
 
@@ -667,31 +611,27 @@ Reservas y contratación de viajes y servicios turísticos.
 
 Comercialización e intermediación de productos turísticos.
 
-Acceso a herramientas profesionales para agentes comerciales.
-
-Suscripciones a plataformas digitales.
-
 Formación y recursos destinados a profesionales del sector turístico.
 
-Otros servicios complementarios relacionados con la actividad de NADIDÚ.
+Otros servicios complementarios relacionados con la actividad de Guanaco Viajes.
 
 Las condiciones particulares de cada producto o servicio complementarán las presentes condiciones generales y prevalecerán en aquellas cuestiones que regulen específicamente, siempre dentro de los límites establecidos por la legislación vigente.
 
 ## Requisitos para contratar
 
-Para contratar los servicios ofrecidos por NADIDÚ, el usuario deberá tener capacidad legal suficiente para obligarse contractualmente.
+Para contratar los servicios ofrecidos por Guanaco Viajes, el usuario deberá tener capacidad legal suficiente para obligarse contractualmente.
 
 En caso de contratar en representación de una empresa o de otra persona, deberá disponer de la autorización correspondiente.
 
 El usuario se compromete a proporcionar información veraz, exacta y actualizada durante los procesos de compra, registro o contratación.
 
-NADIDÚ podrá solicitar la documentación necesaria para verificar la identidad, representación o condición profesional del contratante cuando resulte justificado.
+Guanaco Viajes podrá solicitar la documentación necesaria para verificar la identidad, representación o condición profesional del contratante cuando resulte justificado.
 
 ## Proceso de compra y contratación
 
 El proceso de contratación podrá comprender las siguientes fases:
 
-Selección del servicio, producto turístico o suscripción.
+Selección del servicio o producto turístico.
 
 Consulta de las características, precios y condiciones particulares.
 
@@ -709,7 +649,7 @@ Antes de realizar el pago, el usuario tendrá la posibilidad de revisar los dato
 
 Cuando la contratación implique una obligación de pago, el botón de confirmación deberá identificar claramente dicha obligación.
 
-Una vez formalizada la contratación, NADIDÚ facilitará la confirmación correspondiente por medios electrónicos, conforme a los requisitos legales aplicables.
+Una vez formalizada la contratación, Guanaco Viajes facilitará la confirmación correspondiente por medios electrónicos, conforme a los requisitos legales aplicables.
 
 La recepción de una solicitud de reserva no implicará necesariamente la confirmación definitiva del servicio turístico, que dependerá de las condiciones comunicadas durante el proceso de contratación.
 
@@ -723,7 +663,7 @@ Cuando existan servicios adicionales, suplementos, gastos de gestión o concepto
 
 En los servicios profesionales, los precios podrán indicarse sin impuestos siempre que se informe adecuadamente de los tributos aplicables.
 
-NADIDÚ podrá modificar los precios de sus servicios, sin que dichas modificaciones afecten retroactivamente a contratos ya formalizados, salvo en los supuestos legal o contractualmente permitidos.
+Guanaco Viajes podrá modificar los precios de sus servicios, sin que dichas modificaciones afecten retroactivamente a contratos ya formalizados, salvo en los supuestos legal o contractualmente permitidos.
 
 ## Métodos de pago
 
@@ -733,7 +673,7 @@ Estos podrán incluir tarjetas bancarias, pasarelas de pago electrónicas u otro
 
 Los pagos electrónicos podrán procesarse mediante entidades financieras o proveedores externos especializados.
 
-NADIDÚ no tendrá necesariamente acceso a los datos completos de las tarjetas bancarias utilizadas, que podrán ser tratados directamente por el proveedor del servicio de pago.
+Guanaco Viajes no tendrá necesariamente acceso a los datos completos de las tarjetas bancarias utilizadas, que podrán ser tratados directamente por el proveedor del servicio de pago.
 
 La contratación quedará sujeta a la correcta autorización del pago cuando este sea exigible para formalizar la operación.
 
@@ -765,7 +705,7 @@ Información sobre seguros y garantías aplicables.
 
 Cuando el servicio constituya un viaje combinado o un servicio de viaje vinculado, se aplicará la normativa específica prevista en el Real Decreto Legislativo 1/2007, de 16 de noviembre.
 
-NADIDÚ facilitará la información normalizada y contractual legalmente exigida en cada supuesto.
+Guanaco Viajes facilitará la información normalizada y contractual legalmente exigida en cada supuesto.
 
 ## Disponibilidad y confirmación de reservas
 
@@ -773,7 +713,7 @@ La disponibilidad de alojamientos, transportes, actividades y otros servicios tu
 
 La información publicada en el sitio web podrá estar sujeta a cambios hasta que se confirme definitivamente la contratación.
 
-Cuando un servicio solicitado no esté disponible, NADIDÚ informará al cliente y ofrecerá, cuando resulte posible, alternativas adecuadas.
+Cuando un servicio solicitado no esté disponible, Guanaco Viajes informará al cliente y ofrecerá, cuando resulte posible, alternativas adecuadas.
 
 Cualquier modificación de las condiciones esenciales de una contratación ya formalizada se gestionará conforme a la normativa aplicable y a los derechos reconocidos al viajero.
 
@@ -793,7 +733,7 @@ Las condiciones específicas de cada reserva se comunicarán antes de formalizar
 
 ## Reembolsos de servicios turísticos
 
-Cuando corresponda legal o contractualmente la devolución de cantidades abonadas, NADIDÚ gestionará el reembolso conforme a las condiciones del servicio y la normativa aplicable.
+Cuando corresponda legal o contractualmente la devolución de cantidades abonadas, Guanaco Viajes gestionará el reembolso conforme a las condiciones del servicio y la normativa aplicable.
 
 En los viajes combinados, cuando proceda el reembolso por terminación del contrato, se respetará el plazo máximo legal correspondiente, que con carácter general será de catorce días naturales.
 
@@ -823,45 +763,41 @@ El incumplimiento grave de estas obligaciones podrá dar lugar a las medidas leg
 
 ## Responsabilidad
 
-NADIDÚ responderá de las obligaciones que le correspondan legal y contractualmente en relación con los servicios comercializados.
+Guanaco Viajes responderá de las obligaciones que le correspondan legal y contractualmente en relación con los servicios comercializados.
 
 En los viajes combinados se aplicará el régimen específico de responsabilidad previsto en la legislación de consumidores y usuarios.
 
-La intervención de proveedores turísticos no excluirá las responsabilidades que correspondan legalmente a NADIDÚ.
+La intervención de proveedores turísticos no excluirá las responsabilidades que correspondan legalmente a Guanaco Viajes.
 
-En los servicios digitales, NADIDÚ adoptará medidas razonables para garantizar su disponibilidad y funcionamiento, sin perjuicio de las interrupciones justificadas por mantenimiento, incidencias técnicas o causas ajenas a su control.
+En los servicios digitales, Guanaco Viajes adoptará medidas razonables para garantizar su disponibilidad y funcionamiento, sin perjuicio de las interrupciones justificadas por mantenimiento, incidencias técnicas o causas ajenas a su control.
 
 Ninguna disposición de estas condiciones excluirá o limitará los derechos irrenunciables de consumidores y usuarios.
 
 ## Facturación
 
-NADIDÚ emitirá las facturas y justificantes correspondientes conforme a la normativa fiscal aplicable.
+Guanaco Viajes emitirá las facturas y justificantes correspondientes conforme a la normativa fiscal aplicable.
 
 El usuario deberá facilitar los datos fiscales necesarios cuando proceda.
 
 Las facturas podrán ponerse a disposición del cliente mediante medios electrónicos, respetando los requisitos legales correspondientes.
 
-Los usuarios podrán solicitar información sobre su facturación a través de info@nadidu.es.
+Los usuarios podrán solicitar información sobre su facturación a través de hola@guanacoviajes.es.
 
 ## Protección de datos personales
 
-Los datos personales facilitados durante los procesos de compra, contratación, registro o suscripción serán tratados por NADIDU SL conforme al Reglamento General de Protección de Datos y demás normativa aplicable.
+Los datos personales facilitados durante los procesos de compra o contratación serán tratados por Daniel Conti conforme al Reglamento General de Protección de Datos y demás normativa aplicable.
 
 Los interesados podrán consultar información detallada sobre las finalidades, bases jurídicas, destinatarios, conservación y ejercicio de derechos en la Política de Privacidad publicada en el sitio web.
 
-Para cualquier consulta relacionada con el tratamiento de datos personales podrán contactar mediante info@nadidu.es.
+Para cualquier consulta relacionada con el tratamiento de datos personales podrán contactar mediante hola@guanacoviajes.es.
 
 ## Atención al cliente y reclamaciones
 
 Los usuarios podrán presentar consultas, incidencias, solicitudes o reclamaciones mediante los siguientes canales:
 
-NADIDU SL — NADIDÚ
+Daniel Conti — Guanaco Viajes
 
-Correo electrónico: info@nadidu.es
-
-Teléfono: +34 650 68 07 95
-
-Dirección postal: Calle Sierra de Luna, 11202 Algeciras, Cádiz, España.
+Correo electrónico: hola@guanacoviajes.es
 
 Las reclamaciones relacionadas con viajes y servicios turísticos serán atendidas conforme a la normativa sectorial y de protección de consumidores aplicable.
 
@@ -869,7 +805,7 @@ Los consumidores podrán acudir a los organismos de consumo y a los mecanismos d
 
 ## Modificación de las condiciones
 
-NADIDÚ podrá actualizar las presentes condiciones para adaptarlas a modificaciones legales, técnicas, operativas o comerciales.
+Guanaco Viajes podrá actualizar las presentes condiciones para adaptarlas a modificaciones legales, técnicas, operativas o comerciales.
 
 Las nuevas condiciones serán publicadas en el sitio web.
 
@@ -901,19 +837,11 @@ Cuando el contratante tenga la condición de consumidor, se respetarán las norm
 
 Para cualquier consulta relacionada con las presentes condiciones de compra y contratación, el usuario podrá contactar con:
 
-NADIDU SL — NADIDÚ
+Daniel Conti — Guanaco Viajes
 
-CIF: B22644447
+Correo electrónico: hola@guanacoviajes.es
 
-Registro de agencia de viajes: C.IAN-118115-2
-
-Calle Sierra de Luna, 11202 Algeciras, Cádiz, España.
-
-Correo electrónico: info@nadidu.es
-
-Teléfono: +34 650 68 07 95
-
-© 2026 NADIDÚ — NADIDU SL. Todos los derechos reservados.'),
+© 2026 Guanaco Viajes — Daniel Conti. Todos los derechos reservados.'),
 ('politica-de-cookies', 'Política de cookies', '## Qué son las cookies
 
 Las cookies son pequeños archivos que un sitio web guarda en tu navegador. Sirven, por ejemplo, para recordar que has iniciado una sesión o para que un formulario funcione de forma segura.
@@ -938,6 +866,6 @@ Si en el futuro incorporamos herramientas de medición u otras cookies, actualiz
 
 ## Responsable
 
-El responsable del sitio y del tratamiento de datos es NADIDU SL (CIF B22644447, registro de agencia de viajes C.IAN-118115-2), con domicilio en Calle Sierra de Luna, 11202 Algeciras, Cádiz. Puedes escribir a info@nadidu.es.');
+El responsable del sitio y del tratamiento de datos es Daniel Conti (Guanaco Viajes). Puedes escribir a hola@guanacoviajes.es.');
 
 UPDATE countries SET viaje_largo = 1 WHERE continente = 'sudamerica';

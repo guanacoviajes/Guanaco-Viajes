@@ -13,9 +13,9 @@ Ficha de país (`pais.html`) · Viajes a medida · Viajes en grupo · Destinos (
 - **Viajes a medida:** cabecera, introducción con textos propios, dos situaciones («Ya sé adónde quiero ir» → «Comienza tu viaje»; «Quiero descubrir algo distinto» → «Cuéntanos tu idea»), destinos y «Cómo funciona» con el primer paso del formulario. Título de la sección: «Hay dos maneras de empezar tu viaje».
 - **Viajes en grupo:** cabecera, introducción, tres huecos «Próximamente» (transparencia sobre marfil, sin degradado) y cierre hacia viajes a medida. Tarjeta de salida publicada: foto, destino, fechas, «Grupo de 10 a 12 personas», «Desde XXXX €». Los viajes en grupo llevan una pequeña señal al reservar. Nada de esto aparece en el texto de la página hasta que haya salidas.
 - **Destinos / continentes:** una sola plantilla con pestañas; cada continente tiene su URL con la pestaña activa.
-- **Contacto:** WhatsApp y teléfono (mismo número), correo y formulario corto con consentimiento que nombra a Nadidú como responsable.
+- **Contacto:** WhatsApp y teléfono (mismo número), correo y formulario corto con consentimiento que nombra al responsable (Daniel Conti).
 - **Blog:** rejilla con filtros por país y paginación; estado vacío «Todavía no hay historias por aquí». Artículos con título, fecha, portada, subtítulos, citas y relacionados.
-- **Páginas legales:** plantilla con índice lateral, aviso de que Guanaco Viajes es marca de Daniel Conti, agente colaborador de NADIDU SL, y texto adaptado de Nadidú pendiente de su revisión.
+- **Páginas legales:** plantilla con índice lateral, aviso de que Guanaco Viajes es marca de Daniel Conti y texto base provisional pendiente de revisión.
 
 ## Formulario de presupuesto (`/presupuesto`)
 
@@ -26,7 +26,7 @@ Cinco pasos, sin guardar nada si se abandona. Consentimiento solo en el último 
    - **Regla:** si hay algún país de Sudamérica seleccionado en el paso 1, no se ofrece «Un fin de semana largo» y se deselecciona si estaba marcado. Con solo destinos europeos o «Aún no lo sé», se ofrece.
 3. **Viajeros:** adultos (mínimo 1) y menores con botones + / −; con menores aparece el campo de edades.
 4. **Tu idea:** opciones editables desde el panel (por defecto: Naturaleza, Cultura, Gastronomía, Ciudades, Playas, Montaña, Descanso, Fuera de lo habitual) y texto libre. Todo opcional.
-5. **Contacto:** nombre y correo obligatorios, teléfono opcional, canal preferido (correo, WhatsApp, llamada), consentimiento RGPD (responsable: NADIDU SL, registro C.IAN-118115-2).
+5. **Contacto:** nombre y correo obligatorios, teléfono opcional, canal preferido (correo, WhatsApp, llamada), consentimiento RGPD (responsable: Daniel Conti).
 
 - **Sin pregunta de presupuesto:** el cliente recibe después un presupuesto a medida.
 - **Entradas:** «Comienza tu viaje» abre el paso 1; «Cuéntanos tu idea» abre con «Aún no lo sé» marcado y empieza por el paso 4; la ficha de país llega con ese país marcado; el primer paso también se muestra en la home y se arrastra a `/presupuesto` solo en el navegador.
@@ -40,6 +40,6 @@ Editable: opciones del paso 4 · redes sociales · salidas en grupo (estado Pró
 ## Pendientes
 
 - Titulares y textos que escribí yo como borrador: «Historias de viaje», «Cada país es un punto de partida…», «Parece que te has salido del camino», texto de «Quiénes somos», resúmenes de país.
-- Revisión de Nadidú de los cuatro textos legales; datos pendientes: titular del sitio web, número de calle, Registro Mercantil.
+- Revisión de los cuatro textos legales por un asesor; datos pendientes de la agencia propia: registro de Turismo, CIF y domicilio.
 - Destino de la foto de las dunas; foto de Daniel viajando.
 - Envío real, guardado, correo de aviso, acuse de recibo y antispam del formulario (Fase 8).
